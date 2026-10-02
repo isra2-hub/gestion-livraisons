@@ -1,0 +1,823 @@
+<div class="container-fluid py-4">
+
+  <!-- ===================================== -->
+  <!-- NAVBAR -->
+  <!-- ===================================== -->
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm rounded-4 mb-4">
+
+    <div class="container">
+
+      <a
+        class="navbar-brand fw-bold"
+        routerLink="/livreur/dashboard">
+        🛵 Wassel Livreur
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+
+        <div class="d-flex align-items-center">
+
+          <i class="bi bi-person-circle fs-4 me-2 text-wassel"></i>
+
+          <div>
+
+            <small class="text-muted d-block">
+              Connecté en tant que
+            </small>
+
+            <span class="fw-bold">
+              {{ user?.name }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-outline-danger btn-sm"
+          (click)="logout()">
+
+          <i class="bi bi-box-arrow-right me-1"></i>
+          Déconnexion
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ===================================== -->
+  <!-- CONTENU -->
+  <!-- ===================================== -->
+
+  <div class="container">
+
+
+    <!-- ===================================== -->
+    <!-- HEADER -->
+    <!-- ===================================== -->
+
+    <div
+      class="d-flex justify-content-between align-items-center mb-4">
+
+      <div>
+
+        <h2 class="fw-bold mb-1">
+
+          <i class="bi bi-speedometer2 me-2 text-wassel"></i>
+
+          Dashboard Livreur
+
+        </h2>
+
+        <p class="text-muted mb-0">
+          Gérez vos commandes et leurs statuts
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="btn btn-wassel rounded-3"
+        (click)="loadOrders()">
+
+        <i class="bi bi-arrow-clockwise me-2"></i>
+
+        Actualiser
+
+      </button>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- STATISTIQUES -->
+    <!-- ===================================== -->
+
+    <div class="row g-4 mb-4">
+
+
+      <!-- TOTAL COMMANDES -->
+
+      <div class="col-12 col-md-4">
+
+        <div
+          class="card border-0 shadow-sm rounded-4 h-100">
+
+          <div class="card-body p-4">
+
+            <div
+              class="d-flex justify-content-between align-items-center">
+
+              <div>
+
+                <p class="text-muted mb-1">
+                  Total commandes
+                </p>
+
+                <h3 class="fw-bold mb-0">
+                  {{ orders.length }}
+                </h3>
+
+              </div>
+
+              <div class="fs-1 text-wassel">
+
+                <i class="bi bi-box-seam"></i>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- EN LIVRAISON -->
+
+      <div class="col-12 col-md-4">
+
+        <div
+          class="card border-0 shadow-sm rounded-4 h-100">
+
+          <div class="card-body p-4">
+
+            <div
+              class="d-flex justify-content-between align-items-center">
+
+              <div>
+
+                <p class="text-muted mb-1">
+                  En livraison
+                </p>
+
+                <h3 class="fw-bold mb-0">
+                  {{ getInDeliveryCount() }}
+                </h3>
+
+              </div>
+
+              <div class="fs-1 text-primary">
+
+                <i class="bi bi-truck"></i>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- LIVRÉES -->
+
+      <div class="col-12 col-md-4">
+
+        <div
+          class="card border-0 shadow-sm rounded-4 h-100">
+
+          <div class="card-body p-4">
+
+            <div
+              class="d-flex justify-content-between align-items-center">
+
+              <div>
+
+                <p class="text-muted mb-1">
+                  Livrées
+                </p>
+
+                <h3 class="fw-bold mb-0">
+                  {{ getDeliveredCount() }}
+                </h3>
+
+              </div>
+
+              <div class="fs-1 text-success">
+
+                <i class="bi bi-check-circle"></i>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- WALLET DU LIVREUR -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="wallet"
+      class="card border-0 shadow-sm rounded-4 mb-4">
+
+      <div class="card-body p-4">
+
+        <div
+          class="d-flex justify-content-between align-items-center">
+
+          <div>
+
+            <p class="text-muted mb-1">
+
+              <i class="bi bi-wallet2 me-1"></i>
+
+              Mon portefeuille
+
+            </p>
+
+            <h2 class="fw-bold mb-0">
+
+              {{ wallet.balance | number:'1.2-2' }} DT
+
+            </h2>
+
+            <small class="text-muted">
+
+              Solde disponible
+
+            </small>
+
+          </div>
+
+          <div
+            class="fs-1 text-success">
+
+            💰
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+<!-- ===================================== -->
+<!-- HISTORIQUE DES GAINS -->
+<!-- ===================================== -->
+
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+
+  <div class="card-body p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+      <div>
+        <h4 class="fw-bold mb-1">
+          💰 Historique des gains
+        </h4>
+
+        <p class="text-muted mb-0">
+          Consultez les paiements reçus pour vos livraisons.
+        </p>
+      </div>
+
+      <span class="badge bg-light text-dark">
+        {{ transactions.length }} gain(s)
+      </span>
+
+    </div>
+
+
+    <!-- AUCUNE TRANSACTION -->
+
+    <div
+      *ngIf="transactions.length === 0"
+      class="text-center py-4">
+
+      <i class="bi bi-wallet2 fs-1 text-muted"></i>
+
+      <p class="text-muted mt-3 mb-0">
+        Aucun gain enregistré pour le moment.
+      </p>
+
+    </div>
+
+
+    <!-- TRANSACTIONS -->
+
+    <div
+      *ngIf="transactions.length > 0"
+      class="table-responsive">
+
+      <table class="table align-middle">
+
+        <thead class="table-light">
+
+          <tr>
+
+            <th>Commande</th>
+
+            <th>Montant</th>
+
+            <th>Mode de paiement</th>
+
+            <th>Date</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          <tr
+            *ngFor="let transaction of transactions">
+
+            <!-- COMMANDE -->
+
+            <td>
+
+              <span class="fw-bold">
+
+                #{{ transaction.payment?.order?.id }}
+
+              </span>
+
+            </td>
+
+
+            <!-- MONTANT -->
+
+            <td>
+
+              <span class="fw-bold text-success">
+
+                +{{ transaction.amount | number:'1.2-2' }} DT
+
+              </span>
+
+            </td>
+
+
+            <!-- MODE -->
+
+            <td>
+
+              <span class="badge bg-light text-dark">
+
+                {{ transaction.payment?.paymentMethod }}
+
+              </span>
+
+            </td>
+
+
+            <!-- DATE -->
+
+            <td>
+
+              {{ transaction.transactionDate | date:'dd/MM/yyyy HH:mm' }}
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+
+    <!-- ===================================== -->
+    <!-- SI WALLET PAS ENCORE CHARGÉ -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="!wallet"
+      class="alert alert-light border rounded-3 mb-4">
+
+      <i class="bi bi-hourglass-split me-2"></i>
+
+      Chargement du portefeuille...
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- COMMANDES -->
+    <!-- ===================================== -->
+
+    <div
+      class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body p-4">
+
+
+        <!-- HEADER COMMANDES -->
+
+        <div
+          class="d-flex justify-content-between align-items-center mb-4">
+
+          <div>
+
+            <h4 class="fw-bold mb-1">
+              Mes commandes
+            </h4>
+
+            <p class="text-muted mb-0">
+              Commandes qui vous sont assignées
+            </p>
+
+          </div>
+
+          <span
+            class="badge bg-light text-dark fs-6">
+
+            {{ orders.length }} commande(s)
+
+          </span>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- AUCUNE COMMANDE -->
+        <!-- ===================================== -->
+
+        <div
+          *ngIf="orders.length === 0"
+          class="text-center py-5">
+
+          <i
+            class="bi bi-inbox fs-1 text-muted">
+          </i>
+
+          <h5 class="mt-3">
+            Aucune commande
+          </h5>
+
+          <p class="text-muted mb-0">
+            Vous n'avez aucune commande assignée pour le moment.
+          </p>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- TABLE -->
+        <!-- ===================================== -->
+
+        <div
+          *ngIf="orders.length > 0"
+          class="table-responsive">
+
+          <table class="table align-middle">
+
+            <thead class="table-light">
+
+              <tr>
+
+                <th>ID</th>
+
+                <th>Produit</th>
+
+                <th>Quantité</th>
+
+                <th>Date</th>
+
+                <th>Statut</th>
+
+                <th>Action</th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <tr
+                *ngFor="let order of orders">
+
+
+                <!-- ID -->
+
+                <td>
+
+                  <span class="fw-bold">
+
+                    #{{ order.id }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- PRODUIT -->
+
+                <td>
+
+                  {{ order.product }}
+
+                </td>
+
+
+                <!-- QUANTITÉ -->
+
+                <td>
+
+                  {{ order.quantity }}
+
+                </td>
+
+
+                <!-- DATE -->
+
+                <td>
+
+                  {{ order.date | date:'dd/MM/yyyy HH:mm' }}
+
+                </td>
+
+
+                <!-- STATUT -->
+
+                <td>
+
+
+                  <!-- ASSIGNED -->
+
+                  <span
+                    *ngIf="order.status === 'ASSIGNED'"
+                    class="badge bg-warning text-dark">
+
+                    <i class="bi bi-clock me-1"></i>
+
+                    Assignée
+
+                  </span>
+
+
+                  <!-- IN DELIVERY -->
+
+                  <span
+                    *ngIf="order.status === 'IN_DELIVERY'"
+                    class="badge bg-primary">
+
+                    <i class="bi bi-truck me-1"></i>
+
+                    En livraison
+
+                  </span>
+
+
+                  <!-- DELIVERED -->
+
+                  <span
+                    *ngIf="order.status === 'DELIVERED'"
+                    class="badge bg-success">
+
+                    <i class="bi bi-check-circle me-1"></i>
+
+                    Livrée
+
+                  </span>
+
+
+                  <!-- CONFIRMED -->
+
+                  <span
+                    *ngIf="order.status === 'CONFIRMED'"
+                    class="badge bg-success">
+
+                    <i class="bi bi-check-circle-fill me-1"></i>
+
+                    Confirmée par le client
+
+                  </span>
+
+                </td>
+
+
+                <!-- ACTION -->
+
+                <td>
+
+
+                  <!-- COMMENCER -->
+
+                  <button
+                    *ngIf="order.status === 'ASSIGNED'"
+                    type="button"
+                    class="btn btn-sm btn-primary"
+                    (click)="updateStatus(order.id, 'IN_DELIVERY')">
+
+                    <i class="bi bi-truck me-1"></i>
+
+                    Commencer
+
+                  </button>
+
+
+                  <!-- LIVRER -->
+
+                  <button
+                    *ngIf="order.status === 'IN_DELIVERY'"
+                    type="button"
+                    class="btn btn-sm btn-success"
+                    (click)="updateStatus(order.id, 'DELIVERED')">
+
+                    <i class="bi bi-check-circle me-1"></i>
+
+                    Livrée
+
+                  </button>
+
+
+                  <!-- TERMINEE -->
+
+                  <span
+                    *ngIf="order.status === 'DELIVERED'"
+                    class="text-success">
+
+                    <i class="bi bi-check-circle-fill me-1"></i>
+
+                    Terminée
+
+                  </span>
+
+
+                  <!-- CONFIRMEE -->
+
+                  <span
+                    *ngIf="order.status === 'CONFIRMED'"
+                    class="text-success">
+
+                    <i class="bi bi-check-circle-fill me-1"></i>
+
+                    Terminée
+
+                  </span>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- ÉVALUATIONS -->
+    <!-- ===================================== -->
+
+    <button
+      type="button"
+      class="btn btn-warning rounded-3 shadow-sm my-4"
+      (click)="toggleEvaluations()">
+
+      ⭐
+
+      {{ showEvaluations
+        ? 'Masquer les évaluations'
+        : 'Voir mes évaluations'
+      }}
+
+    </button>
+
+
+    <!-- ===================================== -->
+    <!-- LISTE DES ÉVALUATIONS -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="showEvaluations"
+      class="card border-0 shadow-sm rounded-4 mb-4">
+
+      <div class="card-body p-4">
+
+
+        <h4 class="fw-bold mb-4">
+
+          ⭐ Évaluations de mes clients
+
+        </h4>
+
+
+        <!-- AUCUNE ÉVALUATION -->
+
+        <div
+          *ngIf="evaluations.length === 0"
+          class="text-center text-muted py-4">
+
+          <i
+            class="bi bi-chat-square-text fs-1">
+          </i>
+
+          <p class="mt-3 mb-0">
+
+            Vous n'avez pas encore reçu d'évaluation.
+
+          </p>
+
+        </div>
+
+
+        <!-- LISTE -->
+
+        <div
+          *ngFor="let evaluation of evaluations"
+          class="card border rounded-3 mb-3">
+
+          <div class="card-body">
+
+
+            <div
+              class="d-flex justify-content-between align-items-center mb-2">
+
+              <div>
+
+                <strong>
+
+                  {{ evaluation.client?.name || 'Client' }}
+
+                </strong>
+
+                <small class="text-muted ms-2">
+
+                  Commande #{{ evaluation.order?.id }}
+
+                </small>
+
+              </div>
+
+
+              <!-- ÉTOILES -->
+
+              <div>
+
+                <span
+                  *ngFor="let star of [1,2,3,4,5]"
+                  [class.text-warning]="star <= evaluation.note"
+                  [class.text-muted]="star > evaluation.note">
+
+                  ★
+
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <!-- COMMENTAIRE -->
+
+            <p
+              *ngIf="evaluation.commentaire"
+              class="mb-0 text-muted">
+
+              "{{ evaluation.commentaire }}"
+
+            </p>
+
+
+            <p
+              *ngIf="!evaluation.commentaire"
+              class="mb-0 text-muted fst-italic">
+
+              Aucun commentaire.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,25 @@
+/* Container mta3 l-image bch y-koun responsive */
+.img-wrapper {
+  height: 380px; /* Force l-hauteur mta3 l-box */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Style mta3 l-images bch ma y-titjabdouch */
+.side-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Y-qass l-زايد m-l-image sans déformation */
+  display: block;
+}
+.btn-wassel:hover {
+  background-color: #E05E00 !important; /* Orange ghamè9 */
+  border-color: #E05E00 !important;
+  color: #ffffff !important;
+}
+.btn-wassel{
+    background-color: rgb(230, 199, 48) !important; /* Orange ghamè9 */
+
+}

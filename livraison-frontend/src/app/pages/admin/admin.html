@@ -1,0 +1,84 @@
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6 col-lg-5">
+
+      <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-4 p-md-5">
+
+          <div class="text-center mb-4">
+
+            <div class="fs-1">🔐</div>
+
+            <h2 class="fw-bold mt-2">
+              Espace professionnel
+            </h2>
+
+            <p class="text-secondary">
+              Connectez-vous à votre espace professionnel
+            </p>
+
+          </div>
+
+          <form (ngSubmit)="login()">
+
+            <!-- Email -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold" for="email">
+                Email
+              </label>
+
+              <input
+                id="email"
+                type="email"
+                name="email"
+                class="form-control"
+                placeholder="Votre email"
+                [(ngModel)]="email"
+                required
+              >
+
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+
+              <label class="form-label fw-semibold" for="password">
+                Mot de passe
+              </label>
+
+              <input
+                id="password"
+                type="password"
+                name="password"
+                class="form-control"
+                placeholder="Votre mot de passe"
+                [(ngModel)]="password"
+                required
+              >
+
+            </div>
+
+            <!-- Login -->
+            <button
+              type="submit"
+              class="btn text-white w-100 py-2"
+              style="background-color: #FF6B00;"
+            >
+              Se connecter
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

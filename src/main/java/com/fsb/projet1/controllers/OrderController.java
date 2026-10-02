@@ -8,7 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 import com.fsb.projet1.dto.requestes.UpdateOrderStatusRequest;
 import com.fsb.projet1.entity.Order;
+import com.fsb.projet1.entity.OrderStatus;
 import com.fsb.projet1.entity.User;
+import com.fsb.projet1.repository.OrderRepository;
 import com.fsb.projet1.services.OrderService;
 import com.fsb.projet1.services.UserService;
 
@@ -22,10 +24,14 @@ public class OrderController {
 
     private final OrderService orderService;
     private final UserService userService;
+    private final OrderRepository orderRepository;
 
-    public OrderController(OrderService orderService, UserService userService) {
+    public OrderController(OrderService orderService, UserService userService,
+        OrderRepository orderRepository
+) {
         this.orderService = orderService;
         this.userService = userService;
+        this.orderRepository=orderRepository;
     }
 
     // CREATE
@@ -44,16 +50,30 @@ public class OrderController {
     }
 
     // UPDATE
-    @PutMapping("/{id}")
-    public ResponseEntity<Order> updateOrder(
-            @PathVariable Long id,
-            @RequestBody Order order) {
+ @PutMapping("/{id}")
+public ResponseEntity<?> updateOrder(
+        @PathVariable Long id,
+        @RequestBody Order orderDetails) {
 
-        return ResponseEntity.ok(
-                orderService.updateOrder(id, order)
-        );
+    Order order = orderRepository.findById(id)
+            .orElseThrow(() ->
+                    new RuntimeException("Commande introuvable"));
+
+    if (order.getStatus() == OrderStatus.IN_DELIVERY ||order.getStatus() == OrderStatus.DELIVERED||order.getStatus() == OrderStatus.CONFIRMED) {
+        return ResponseEntity
+                .status(409)
+                .body("Impossible de modifier une commande en livraison.");
     }
 
+    order.setProduct(orderDetails.getProduct());
+    order.setQuantity(orderDetails.getQuantity());
+    order.setPickupLocation(orderDetails.getPickupLocation());
+    order.setDeliveryAddress(orderDetails.getDeliveryAddress());
+
+    Order updatedOrder = orderRepository.save(order);
+
+    return ResponseEntity.ok(updatedOrder);
+}
     // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteOrder(@PathVariable Long id) {
@@ -66,7 +86,7 @@ public class OrderController {
 
 @PostMapping
 public ResponseEntity<Order> createOrder(
-        @RequestBody Order order,
+    @RequestBody @Valid Order order,
         Authentication authentication) {
 
     String email = authentication.getName();
@@ -100,15 +120,54 @@ public ResponseEntity<List<Order>> getOrderByLivreur(Authentication authenticati
 
     return ResponseEntity.ok(orders);
 }
-@PutMapping ("/{orderId}/update-status/{livreurId}")
+@PutMapping("/{orderId}/update-status/{livreurId}")
 public ResponseEntity<Order> updateOrderStatus(
         @PathVariable Long orderId,
         @PathVariable Long livreurId,
-        @RequestBody  @Valid  UpdateOrderStatusRequest update ,Authentication authentication //يعني الـLivreur عمل login قبل، والـsession تعرف شكون هو.
-        ) {
-    return ResponseEntity.ok(orderService.updateOrderStatus(
+        @RequestBody @Valid UpdateOrderStatusRequest update,
+        Authentication authentication
+) {
+    return ResponseEntity.ok(
+            orderService.updateOrderStatus(
+                    orderId,
+                    livreurId,
+                    update.getStatus()
+            )
+    );
+}
+@GetMapping("/livreur/{livreurId}")
+public ResponseEntity<List<Order>> getCommandesLivreur(
+        @PathVariable Long livreurId) {
+
+    return ResponseEntity.ok(
+            orderService.getCommandesLivreur(livreurId)
+    );
+}
+@PutMapping("/{orderId}/confirm")
+public ResponseEntity<Order> confirmOrder(
+        @PathVariable Long orderId,
+        Authentication authentication) {
+
+    // Récupérer l'email du client connecté
+    String email = authentication.getName();
+
+    // Récupérer le client depuis la base de données
+    User client = userService.getByEmail(email);
+
+    // Confirmer la commande
+    Order order = orderService.confirmOrder(
             orderId,
-            livreurId,
-            update.getStatus()));
+            client.getId()
+    );
+
+    return ResponseEntity.ok(order);
+}
+@GetMapping("/livreur/{livreurId}/delivered-count")
+public ResponseEntity<Long> getDeliveredCount(
+        @PathVariable Long livreurId) {
+
+    return ResponseEntity.ok(
+            orderService.countByLivreurIdAndStatus(livreurId, OrderStatus.DELIVERED)
+    );
 }
 }

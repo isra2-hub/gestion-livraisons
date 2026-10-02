@@ -17,8 +17,9 @@ public class User {
     private Long id;
     private String name;
     private String email;
-        @JsonIgnore 
+    private String phone;
 
+    @JsonIgnore
     private String password;
     @Enumerated(EnumType.STRING)
 
@@ -50,6 +51,14 @@ public class User {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public String getPassword() {

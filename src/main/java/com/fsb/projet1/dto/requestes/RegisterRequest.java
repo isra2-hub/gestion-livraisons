@@ -4,7 +4,6 @@ import com.fsb.projet1.entity.Role;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 public class RegisterRequest {
     @NotBlank(message = "Name is required")
@@ -13,6 +12,9 @@ public class RegisterRequest {
     @NotBlank(message = "Email is required")
     @Email(message = "Email is not valid")
     private String email;
+
+    @NotBlank(message = "Phone is required")
+    private String phone;
 
     @NotBlank(message = "Password is required")
     @Size(min = 6, message = "Password must contain at least 6 characters")
@@ -23,9 +25,10 @@ public class RegisterRequest {
     public RegisterRequest() {
     }
 
-    public RegisterRequest(String name, String email, String password, Role role) {
+    public RegisterRequest(String name, String email, String phone, String password, Role role) {
         this.name = name;
         this.email = email;
+        this.phone = phone;
         this.password = password;
 /*         this.role = role;
  */    }
@@ -44,6 +47,14 @@ public class RegisterRequest {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public String getPassword() {

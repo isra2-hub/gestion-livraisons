@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Wassel 🛵 - Inscription</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Bootstrap Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+  >
+
+  <style>
+    :root {
+      --primary-color: #FF6B00;
+      --primary-hover: #e05e00;
+      --bg-cream: #FFF4EC;
+    }
+
+    body {
+      background-color: var(--bg-cream) !important;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .btn-wassel {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-wassel:hover {
+      background-color: var(--primary-hover);
+      color: white;
+    }
+
+    .text-wassel {
+      color: var(--primary-color) !important;
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: #FFE6D5;
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 1rem;
+    }
+
+    .card-custom {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container py-5">
+
+    <!-- SECTION 1 : FORMULAIRE + IMAGES -->
+    <div class="row align-items-center justify-content-center g-4 mb-5">
+
+      <!-- Image gauche -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div
+          class="shadow-sm rounded-4 overflow-hidden bg-white"
+          style="height: 420px;"
+        >
+          <img
+            src="assets/images/liv.jpg"
+            alt="Livreur"
+            class="w-100 h-100 object-fit-cover"
+            onerror="this.src='https://images.unsplash.com/photo-1526367790999-0150786686a2?w=500'"
+          >
+        </div>
+      </div>
+
+      <!-- Formulaire central -->
+      <div class="col-12 col-md-10 col-lg-6 col-xl-5">
+
+        <div class="card card-custom bg-white">
+
+          <div class="card-body p-4 p-sm-5">
+
+            <!-- Type de compte -->
+            <div class="d-flex justify-content-center gap-2 mb-4">
+
+              <button
+                type="button"
+                class="btn btn-outline-warning text-dark btn-sm rounded-3 px-3 active fw-semibold"
+              >
+                Client / User
+              </button>
+
+            </div>
+
+            <!-- Titre -->
+            <div class="text-center mb-4">
+
+              <h2 class="fw-bold m-0 text-wassel">
+                Wassel 🛵
+              </h2>
+
+              <p class="text-muted mt-1 fs-6 fw-semibold">
+                Créer un nouveau compte
+              </p>
+
+            </div>
+
+            <!-- FORMULAIRE UNIQUE -->
+            <form (ngSubmit)="register()">
+
+              <!-- Nom complet -->
+              <div class="mb-3">
+
+                <label
+                  for="name"
+                  class="form-label fw-semibold text-secondary small"
+                >
+                  Nom complet
+                </label>
+
+                <div class="input-group">
+
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-person"></i>
+                  </span>
+
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="form-control rounded-end-3 fs-6"
+                    placeholder="Ex: Mohamed Ali"
+                    [(ngModel)]="name"
+                    required
+                  >
+
+                </div>
+
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+
+                <label
+                  for="email"
+                  class="form-label fw-semibold text-secondary small"
+                >
+                  Email
+                </label>
+
+                <div class="input-group">
+
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control rounded-end-3 fs-6"
+                    placeholder="nom@example.com"
+                    [(ngModel)]="email"
+                    required
+                  >
+
+                </div>
+
+              </div>
+
+              <!-- Téléphone -->
+              <div class="mb-3">
+
+                <label
+                  for="phone"
+                  class="form-label fw-semibold text-secondary small"
+                >
+                  Téléphone
+                </label>
+
+                <div class="input-group">
+
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-telephone"></i>
+                  </span>
+
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    class="form-control rounded-end-3 fs-6"
+                    placeholder="Ex: 20 123 456"
+                    [(ngModel)]="phone"
+                    required
+                  >
+
+                </div>
+
+              </div>
+
+              <!-- Mot de passe -->
+              <div class="mb-4">
+
+                <label
+                  for="password"
+                  class="form-label fw-semibold text-secondary small"
+                >
+                  Mot de passe
+                </label>
+
+                <div class="input-group">
+
+                  <span class="input-group-text bg-light">
+                    <i class="bi bi-lock"></i>
+                  </span>
+
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-control rounded-end-3 fs-6"
+                    placeholder="••••••••"
+                    [(ngModel)]="password"
+                    required
+                  >
+
+                </div>
+
+              </div>
+
+              <!-- Boutons -->
+              <div class="d-grid gap-2">
+
+                <button
+                  type="submit"
+                  class="btn btn-wassel btn-lg rounded-3 fw-bold shadow-sm py-2 fs-6"
+                >
+                  S'inscrire
+                </button>
+
+                <button
+                  type="button"
+                  (click)="resetForm()"
+                  class="btn btn-outline-secondary btn-sm rounded-3 py-2"
+                >
+                  Réinitialiser
+                </button>
+
+              </div>
+
+              <!-- Redirection Login -->
+              <div class="text-center mt-3">
+
+                <p class="text-muted mb-0 small">
+
+                  Vous avez déjà un compte ?
+
+                  <a
+                    routerLink="/login"
+                    class="fw-bold text-decoration-none text-wassel"
+                  >
+                    Se connecter
+                  </a>
+
+                </p>
+
+              </div>
+
+              <!-- Message succès -->
+              <div
+                class="alert alert-success mt-3 rounded-3 small py-2 mb-0"
+                *ngIf="message"
+              >
+                {{ message }}
+              </div>
+
+              <!-- Message erreur -->
+              <div
+                class="alert alert-danger mt-3 rounded-3 small py-2 mb-0"
+                *ngIf="errorMsg"
+              >
+                {{ errorMsg }}
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SECTION 2 : POURQUOI CHOISIR WASSEL ? -->
+
+    <div class="my-5 text-center">
+
+      <h3 class="fw-bold text-dark mb-2">
+        Pourquoi choisir
+        <span class="text-wassel">Wassel</span> ?
+      </h3>
+
+      <p class="text-muted mb-5">
+        Une expérience de livraison rapide, transparente et sécurisée.
+      </p>
+
+      <div class="row g-4">
+
+        <!-- Feature 1 -->
+        <div class="col-12 col-md-4">
+
+          <div class="card card-custom p-4 h-100 bg-white">
+
+            <div class="feature-icon">
+              <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+
+            <h5 class="fw-bold">
+              Livraison Ultra-Rapide
+            </h5>
+
+            <p class="text-muted small mb-0">
+              Nos livreurs partenaires vous livrent vos repas et colis
+              dans les plus brefs délais avec suivi en temps réel.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-12 col-md-4">
+
+          <div class="card card-custom p-4 h-100 bg-white">
+
+            <div class="feature-icon">
+              <i class="bi bi-shield-check"></i>
+            </div>
+
+            <h5 class="fw-bold">
+              Paiement & Suivi Sécurisé
+            </h5>
+
+            <p class="text-muted small mb-0">
+              Payez en toute sécurité à la livraison ou en ligne.
+              Suivez le trajet de votre livreur directement sur la carte.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-12 col-md-4">
+
+          <div class="card card-custom p-4 h-100 bg-white">
+
+            <div class="feature-icon">
+              <i class="bi bi-headset"></i>
+            </div>
+
+            <h5 class="fw-bold">
+              Support 24/7
+            </h5>
+
+            <p class="text-muted small mb-0">
+              Une équipe dédiée à votre écoute pour répondre à toutes
+              vos questions et résoudre vos réclamations instantanément.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <hr class="my-5 opacity-25">
+
+
+    <!-- SECTION 3 : CONTACT & INFOS -->
+
+    <div id="contact" class="my-5">
+
+      <div class="card card-custom bg-white p-4 p-md-5">
+
+        <div class="row g-4 align-items-center">
+
+          <!-- Informations -->
+          <div class="col-12 col-lg-5">
+
+            <h3 class="fw-bold text-dark mb-3">
+              Besoin d'aide ?
+              <br>
+              <span class="text-wassel">
+                Contactez-nous
+              </span>
+            </h3>
+
+            <p class="text-muted mb-4">
+              Notre service client est à votre disposition pour toute
+              question ou partenariat commercial.
+            </p>
+
+
+            <!-- Adresse -->
+            <div class="d-flex align-items-center gap-3 mb-3">
+
+              <div class="badge bg-light text-wassel p-3 rounded-circle fs-5">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+
+              <div>
+
+                <h6 class="fw-bold mb-0">
+                  Adresse
+                </h6>
+
+                <p class="text-muted small mb-0">
+                  Tunis, Tunisie
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Téléphone -->
+            <div class="d-flex align-items-center gap-3 mb-3">
+
+              <div class="badge bg-light text-wassel p-3 rounded-circle fs-5">
+                <i class="bi bi-telephone-fill"></i>
+              </div>
+
+              <div>
+
+                <h6 class="fw-bold mb-0">
+                  Téléphone
+                </h6>
+
+                <p class="text-muted small mb-0">
+                  +216 71 000 000 / +216 20 000 000
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="d-flex align-items-center gap-3">
+
+              <div class="badge bg-light text-wassel p-3 rounded-circle fs-5">
+                <i class="bi bi-envelope-fill"></i>
+              </div>
+
+              <div>
+
+                <h6 class="fw-bold mb-0">
+                  Email
+                </h6>
+
+                <p class="text-muted small mb-0">
+                  support@wassel.tn
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+</body>
+
+</html>

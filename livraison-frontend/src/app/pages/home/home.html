@@ -1,0 +1,158 @@
+<!-- HERO SECTION -->
+<section class="hero-section py-5 min-vh-100 d-flex align-items-center position-relative overflow-hidden">
+  
+  <!-- Formes décoratives 3D pastel en arrière-plan -->
+  <div class="decor-shape shape-hero-1"></div>
+  <div class="decor-shape shape-hero-2"></div>
+
+  <div class="container py-5 position-relative z-2">
+    <div class="row align-items-center g-5">
+
+      <!-- Texte principal -->
+      <div class="col-lg-6 hero-text-animate">
+        <span class="badge badge-wassel px-3 py-2 rounded-pill mb-3 fw-semibold">
+          ⚡ Service de livraison rapide
+        </span>
+
+        <h1 class="display-3 fw-extrabold text-dark lh-sm">
+          Livraison simple,
+          <span class="text-gradient">rapide et fiable</span> 🛵
+        </h1>
+
+        <p class="lead text-secondary mt-4 mb-4">
+          Avec <strong>Wassel</strong>, envoyez vos commandes facilement
+          et suivez vos livraisons en toute simplicité.
+        </p>
+
+        <!-- User non connecté (Boutons corrigés et harmonisés) -->
+        <div *ngIf="!isLoggedIn" class="d-flex flex-wrap align-items-center gap-3 mt-4">
+
+          <!-- Bouton Créer un compte -->
+          <a
+            routerLink="/register"
+            class="btn btn-wassel-primary btn-lg px-4 py-3 fw-bold rounded-4 d-inline-flex align-items-center justify-content-center gap-2"
+          >
+            <span>Créer un compte</span>
+            <span class="btn-arrow">→</span>
+          </a>
+
+          <!-- Bouton Se connecter -->
+          <a
+            routerLink="/login"
+            class="btn btn-wassel-secondary btn-lg px-4 py-3 fw-semibold rounded-4 d-inline-flex align-items-center justify-content-center gap-2"
+          >
+            <span>Se connecter</span>
+          </a>
+
+        </div>
+
+        <!-- User connecté -->
+        <div *ngIf="isLoggedIn" class="d-flex flex-wrap align-items-center gap-3 mt-4">
+
+          <a
+            routerLink="/orders"
+            class="btn btn-wassel-primary btn-lg px-4 py-3 fw-bold rounded-4 d-inline-flex align-items-center justify-content-center gap-2"
+          >
+            <span>Mes commandes</span>
+            <span class="btn-arrow">→</span>
+          </a>
+
+          <a
+            routerLink="/orders/add"
+            class="btn btn-wassel-secondary btn-lg px-4 py-3 fw-semibold rounded-4 d-inline-flex align-items-center justify-content-center gap-2"
+          >
+            <span>+ Ajouter une commande</span>
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- Illustration 3D & Badge d'activité -->
+      <div class="col-lg-6 text-center position-relative">
+        <div class="hero-card-3d mx-auto p-4 d-flex align-items-center justify-content-center">
+          <div class="scooter-floating">
+            🛵
+          </div>
+        </div>
+
+        <!-- Statistique flottante -->
+        <div class="floating-stat-badge bg-white shadow-lg p-3 rounded-4 d-flex align-items-center gap-3">
+          <div class="badge-icon rounded-circle d-flex align-items-center justify-content-center">
+            ⚡
+          </div>
+          <div class="text-start">
+            <h6 class="m-0 fw-bold">Livraison Express</h6>
+            <small class="text-muted">Partout, à tout moment</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION COMMENT ÇA MARCHE -->
+<section class="how-it-works-section py-5 position-relative">
+  <div class="container py-5">
+
+    <!-- Titre de section -->
+    <div class="text-center mb-5 max-w-600 mx-auto">
+      <span class="text-uppercase fw-bold text-orange small tracking-wider">Processus simple</span>
+      <h2 class="display-5 fw-extrabold text-dark mt-2">
+        Comment ça marche ?
+      </h2>
+      <p class="text-secondary lead fs-6">
+        Envoyez votre commande en quelques étapes simples.
+      </p>
+    </div>
+
+    <!-- Les étapes en cartes 3D -->
+    <div class="row g-4 text-center">
+
+      <!-- Étape 1 -->
+      <div class="col-md-4">
+        <div class="step-card bg-white rounded-5 p-4 p-xl-5 h-100 border-0">
+          <div class="step-number">01</div>
+          <div class="icon-box mb-4">
+            📝
+          </div>
+          <h4 class="fw-bold mb-3">1. Créez votre commande</h4>
+          <p class="text-secondary mb-0">
+            Ajoutez les informations de votre commande et indiquez l'adresse de livraison.
+          </p>
+        </div>
+      </div>
+
+      <!-- Étape 2 -->
+      <div class="col-md-4">
+        <div class="step-card bg-white rounded-5 p-4 p-xl-5 h-100 border-0">
+          <div class="step-number">02</div>
+          <div class="icon-box mb-4">
+            🛵
+          </div>
+          <h4 class="fw-bold mb-3">2. Suivez la livraison</h4>
+          <p class="text-secondary mb-0">
+            Suivez l'état de votre commande en direct pendant toute la livraison.
+          </p>
+        </div>
+      </div>
+
+      <!-- Étape 3 -->
+      <div class="col-md-4">
+        <div class="step-card bg-white rounded-5 p-4 p-xl-5 h-100 border-0">
+          <div class="step-number">03</div>
+          <div class="icon-box mb-4">
+            📦
+          </div>
+          <h4 class="fw-bold mb-3">3. Recevez votre colis</h4>
+          <p class="text-secondary mb-0">
+            Votre commande arrive rapidement et en toute sécurité à l'adresse indiquée.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>

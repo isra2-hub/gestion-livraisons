@@ -1,0 +1,181 @@
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+
+  <div class="container">
+
+    <a
+      class="navbar-brand fw-bold"
+      routerLink="/admin/dashboard">
+      🛵 Wassel Admin
+    </a>
+
+    <div class="navbar-nav ms-auto">
+
+      <a
+        class="nav-link"
+        routerLink="/admin/dashboard">
+        Dashboard
+      </a>
+
+      <a
+        class="nav-link"
+        routerLink="/admin/orders">
+        Commandes
+      </a>
+
+      <a
+        class="nav-link"
+        routerLink="/admin/livreurs">
+        Livreurs
+      </a>
+
+      <a
+        class="nav-link active"
+        routerLink="/admin/clients">
+        Utilisateurs
+      </a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+<div class="container mt-5">
+
+  <!-- EN-TÊTE -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+      <h1 class="fw-bold">
+        Tous les clients
+      </h1>
+
+      <p class="text-muted mb-0">
+        Gestion de tous les clients
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/admin/dashboard"
+      class="btn btn-outline-secondary">
+      Retour au dashboard
+    </a>
+
+  </div>
+
+
+  <!-- MESSAGE -->
+  <div
+    *ngIf="message"
+    class="alert alert-info">
+    {{ message }}
+  </div>
+
+
+  <!-- NOMBRE DE CLIENTS -->
+  <div class="alert alert-light border mb-4">
+
+    <strong>{{ users.length }}</strong>
+    client(s)
+
+  </div>
+
+
+  <!-- TABLEAU -->
+  <div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+
+              <th>
+                Nom du client
+              </th>
+
+              <th>
+                Email du client
+              </th>
+
+              <th>
+                Nombre de commandes
+              </th>
+
+              <th>
+                Action
+              </th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            <tr *ngFor="let user of users">
+
+              <td>
+                {{ user.id }}
+              </td>
+
+              <td>
+                {{ user.name }}
+              </td>
+
+              <td>
+                {{ user.email }}
+              </td>
+
+              <td>
+                {{ user.nbCommandes }}
+              </td>
+
+              <td>
+
+                <button
+                  type="button"
+                  class="btn btn-warning btn-sm"
+ (click)="deleteUser(user.id)">
+                  🛵 Delete>
+
+                </button>
+
+              </td>
+
+            </tr>
+
+
+            <!-- Aucun client -->
+            <tr *ngIf="users.length === 0">
+
+              <td
+                colspan="5"
+                class="text-center text-muted py-4">
+
+                Aucun client trouvé
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

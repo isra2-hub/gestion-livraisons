@@ -1,0 +1,343 @@
+<div class="container-fluid py-4">
+
+  <!-- ===================================== -->
+  <!-- NAVBAR -->
+  <!-- ===================================== -->
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm rounded-4 mb-4">
+
+    <div class="container">
+
+      <a
+        class="navbar-brand fw-bold"
+        routerLink="/admin/dashboard">
+        🛵 Wassel Admin
+      </a>
+
+      <div class="navbar-nav ms-auto">
+
+        <a
+          class="nav-link"
+          routerLink="/admin/dashboard">
+          Dashboard
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/orders">
+          Commandes
+        </a>
+
+        <a
+          class="nav-link active"
+          routerLink="/admin/livreurs">
+          Livreurs
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/clients">
+          Utilisateurs
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ===================================== -->
+  <!-- CONTENU -->
+  <!-- ===================================== -->
+
+  <div class="container">
+
+
+    <!-- RETOUR -->
+
+    <div class="mb-4">
+
+      <a
+        routerLink="/admin/livreurs"
+        class="btn btn-outline-secondary rounded-3">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Retour aux livreurs
+
+      </a>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- MESSAGE -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="message"
+      class="alert alert-danger rounded-3">
+
+      <i class="bi bi-exclamation-circle me-2"></i>
+
+      {{ message }}
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- DÉTAILS DU LIVREUR -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="livreur"
+      class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body p-4 p-md-5">
+
+
+        <!-- HEADER -->
+
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+          <div>
+
+            <h2 class="fw-bold mb-1">
+
+              👤 Détails du livreur
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+              Informations du livreur sélectionné
+
+            </p>
+
+          </div>
+
+
+          <!-- ID -->
+
+          <span class="badge bg-light text-dark px-3 py-2">
+
+            ID #{{ livreur.id }}
+
+          </span>
+
+        </div>
+
+
+        <hr class="opacity-25">
+
+
+        <!-- ===================================== -->
+        <!-- INFORMATIONS -->
+        <!-- ===================================== -->
+
+        <div class="row g-4 mt-1">
+
+
+          <!-- NOM -->
+
+          <div class="col-12 col-md-6">
+
+            <div class="card bg-light border-0 rounded-3 h-100">
+
+              <div class="card-body">
+
+                <small class="text-muted d-block mb-1">
+                  Nom
+                </small>
+
+                <h5 class="fw-bold mb-0">
+
+                  {{ livreur.name }}
+
+                </h5>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- EMAIL -->
+
+          <div class="col-12 col-md-6">
+
+            <div class="card bg-light border-0 rounded-3 h-100">
+
+              <div class="card-body">
+
+                <small class="text-muted d-block mb-1">
+                  Email
+                </small>
+
+                <h5 class="fw-bold mb-0">
+
+                  {{ livreur.email }}
+
+                </h5>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- TÉLÉPHONE -->
+
+          <div class="col-12 col-md-6">
+
+            <div class="card bg-light border-0 rounded-3 h-100">
+
+              <div class="card-body">
+
+                <small class="text-muted d-block mb-1">
+                  Téléphone
+                </small>
+
+                <h5 class="fw-bold mb-0">
+
+                  {{ livreur.phone || 'Non renseigné' }}
+
+                </h5>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- RÔLE -->
+
+          <div class="col-12 col-md-6">
+
+            <div class="card bg-light border-0 rounded-3 h-100">
+
+              <div class="card-body">
+
+                <small class="text-muted d-block mb-1">
+                  Rôle
+                </small>
+
+                <span class="badge bg-primary fs-6">
+
+                  {{ livreur.role }}
+
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- NOMBRE DE COMMANDES -->
+
+          <div class="col-12">
+
+            <div class="card border rounded-3">
+
+              <div class="card-body">
+
+                <div
+                  class="d-flex justify-content-between align-items-center">
+
+                  <div>
+
+                    <small class="text-muted d-block mb-1">
+                      Nombre de commandes livrées
+                    </small>
+
+  <h3 class="fw-bold mb-0">
+  {{ nombreCommandesLivrees }}
+</h3>
+
+                  </div>
+
+                  <div class="fs-1 text-success">
+
+                    <i class="bi bi-check-circle"></i>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ===================================== -->
+        <!-- ACTIONS -->
+        <!-- ===================================== -->
+
+        <div
+          class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+
+
+          <!-- PAIEMENTS -->
+
+          <button
+            type="button"
+            class="btn btn-primary rounded-3"
+            [routerLink]="['/admin/livreurs',livreur.id,'payments']">
+
+            <i class="bi bi-credit-card me-1"></i>
+
+            Voir les paiements
+
+          </button>
+
+
+          <!-- RETOUR -->
+
+          <a
+            routerLink="/admin/livreurs"
+            class="btn btn-outline-secondary rounded-3">
+
+            Retour
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- CHARGEMENT -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="!livreur && !message"
+      class="text-center py-5">
+
+      <div
+        class="spinner-border text-warning"
+        role="status">
+      </div>
+
+      <p class="text-muted mt-3 mb-0">
+        Chargement des informations du livreur...
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

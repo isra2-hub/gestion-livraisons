@@ -5,6 +5,7 @@ public enum OrderStatus {
     ASSIGNED,
     IN_DELIVERY,
     DELIVERED,
-    CANCELLED
+    CANCELLED,
+    CONFIRMED
 } 
     

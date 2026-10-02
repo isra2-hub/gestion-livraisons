@@ -1,0 +1,65 @@
+<div class="container py-5">
+  <div class="text-center mb-4">
+    <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+      👤
+    </div>
+
+    <h3 class="fw-bold mb-0" style="color: #FF6B00;">
+      Mon profil
+    </h3>
+  </div>
+
+  <div class="card border-0 shadow-sm rounded-4 p-4">
+    <h5 class="fw-bold mb-3">Informations personnelles</h5>
+
+    @if (!editMode) {
+      <div class="mb-3">
+        <p class="mb-2"><strong>Nom :</strong> {{ name }}</p>
+        <p class="mb-2"><strong>Email :</strong> {{ email }}</p>
+        <p class="mb-0"><strong>Rôle :</strong> {{ role }}</p>
+      </div>
+
+      <button type="button" class="btn btn-warning text-white" id="mod" (click)="toggleEdit()">
+        Modifier mon profil
+      </button>
+    }
+
+    @if (editMode) {
+      <form (ngSubmit)="saveProfile()">
+        <div class="mb-3">
+          <label for="profile-name" class="form-label">Nom</label>
+          <input
+            id="profile-name"
+            type="text"
+            class="form-control"
+            name="formName"
+            [(ngModel)]="formName"
+            required
+          >
+        </div>
+
+        <div class="mb-3">
+          <label for="profile-email" class="form-label">Email</label>
+          <input
+            id="profile-email"
+            type="email"
+            class="form-control"
+            name="formEmail"
+            [(ngModel)]="formEmail"
+            required
+          >
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn text-white" style="background-color: #FF6B00;">
+            Enregistrer
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancelEdit()">
+            Annuler
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>
+

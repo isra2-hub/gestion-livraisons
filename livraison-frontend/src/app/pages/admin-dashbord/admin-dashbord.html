@@ -1,0 +1,145 @@
+<nav class="admin-navbar">
+  <div class="admin-navbar-inner">
+    <a class="admin-brand" routerLink="/admin/dashboard">
+      <span class="admin-brand-mark" aria-hidden="true">W</span>
+      <span class="admin-brand-copy">
+        <strong>Wassel</strong>
+        <small>ADMINISTRATION</small>
+      </span>
+    </a>
+
+    <div class="admin-nav-links">
+      <a class="admin-nav-link active" routerLink="/admin/dashboard" aria-current="page">Vue d’ensemble</a>
+      <a class="admin-nav-link" routerLink="/admin/orders">Commandes</a>
+      <a class="admin-nav-link" routerLink="/admin/livreurs">Livreurs</a>
+      <a class="admin-nav-link" routerLink="/admin/clients">Utilisateurs</a>
+      <a class="admin-add-link" routerLink="/add/livreur"><span aria-hidden="true">+</span> Ajouter un livreur</a>
+      <button type="button" class="admin-logout" (click)="logout()">Déconnexion</button>
+    </div>
+  </div>
+</nav>
+
+<main class="admin-dashboard">
+  <header class="dashboard-heading">
+    <div>
+      <p class="dashboard-eyebrow">PILOTAGE</p>
+      <h1>Vue d’ensemble</h1>
+      <p class="dashboard-intro">Suivez l’activité des commandes, des équipes et des paiements.</p>
+    </div>
+    <a class="heading-action" routerLink="/admin/orders">Ouvrir les commandes <span aria-hidden="true">→</span></a>
+  </header>
+
+  <section class="dashboard-section" aria-labelledby="orders-heading">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">ACTIVITÉ</p>
+        <h2 id="orders-heading">Commandes</h2>
+      </div>
+      <a class="section-link" routerLink="/admin/orders">Gérer les commandes <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="metric-grid orders-grid">
+      <article class="metric-card metric-total">
+        <p class="metric-label">Total commandes</p>
+        <p class="metric-value">{{ totalOrders }}</p>
+        <span class="metric-caption">Toutes commandes</span>
+      </article>
+      <article class="metric-card metric-pending">
+        <p class="metric-label">En attente</p>
+        <p class="metric-value">{{ pendingOrders }}</p>
+        <span class="metric-caption">À prendre en charge</span>
+      </article>
+      <article class="metric-card metric-assigned">
+        <p class="metric-label">Assignées</p>
+        <p class="metric-value">{{ assignedOrders }}</p>
+        <span class="metric-caption">Livreur désigné</span>
+      </article>
+      <article class="metric-card metric-delivery">
+        <p class="metric-label">En livraison</p>
+        <p class="metric-value">{{ ordersInDelivery }}</p>
+        <span class="metric-caption">En cours de trajet</span>
+      </article>
+      <article class="metric-card metric-delivered">
+        <p class="metric-label">Livrées</p>
+        <p class="metric-value">{{ deliveredOrders }}</p>
+        <span class="metric-caption">Remises au client</span>
+      </article>
+      <article class="metric-card metric-confirmed">
+        <p class="metric-label">Confirmées</p>
+        <p class="metric-value">{{ confirmedOrders }}</p>
+        <span class="metric-caption">Réception validée</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="dashboard-section people-section" aria-labelledby="people-heading">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">RESSOURCES</p>
+        <h2 id="people-heading">Utilisateurs et paiements</h2>
+      </div>
+    </div>
+
+    <div class="metric-grid people-grid">
+      <article class="metric-card metric-clients">
+        <p class="metric-label">Clients</p>
+        <p class="metric-value">{{ totalClients }}</p>
+        <span class="metric-caption">Comptes inscrits</span>
+      </article>
+      <article class="metric-card metric-couriers">
+        <p class="metric-label">Livreurs</p>
+        <p class="metric-value">{{ totalLivreurs }}</p>
+        <span class="metric-caption">Équipe enregistrée</span>
+      </article>
+      <article class="metric-card metric-payments">
+        <p class="metric-label">Paiements reçus</p>
+        <p class="metric-value payment-value">{{ totalPayments | number:'1.2-2' }} <span>DT</span></p>
+        <span class="metric-caption">Montant total encaissé</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="recent-orders" aria-labelledby="recent-orders-heading">
+    <div class="recent-orders-header">
+      <div>
+        <p class="section-kicker">SUIVI</p>
+        <h2 id="recent-orders-heading">Commandes récentes</h2>
+      </div>
+      <a class="section-link" routerLink="/admin/orders">Voir toutes <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="table-scroll">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th scope="col">Commande</th>
+            <th scope="col">Client</th>
+            <th scope="col">Produit</th>
+            <th scope="col">Statut</th>
+            <th scope="col">Livreur</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td class="order-id">#{{ order.id }}</td>
+            <td>{{ order.user?.email ?? '—' }}</td>
+            <td>{{ order.product }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="{
+                'status-pending': order.status === 'PENDING',
+                'status-assigned': order.status === 'ASSIGNED',
+                'status-delivery': order.status === 'IN_DELIVERY',
+                'status-delivered': order.status === 'DELIVERED',
+                'status-confirmed': order.status === 'CONFIRMED'
+              }">{{ order.status }}</span>
+            </td>
+            <td>{{ order.livreur?.email ?? '—' }}</td>
+          </tr>
+          <tr *ngIf="recentOrders.length === 0">
+            <td colspan="5" class="empty-state">Aucune commande récente</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

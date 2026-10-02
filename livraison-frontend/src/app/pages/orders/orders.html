@@ -1,0 +1,827 @@
+<div
+  class="container-fluid min-vh-100 py-5"
+  style="background-color: #FFF4EC !important;"
+>
+  <div class="container">
+
+    <!-- ================================= -->
+    <!-- EN-TÊTE -->
+    <!-- ================================= -->
+
+    <div
+      class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3"
+    >
+
+      <div>
+
+        <div class="d-flex align-items-center gap-2">
+
+          <h2
+            class="fw-bold m-0"
+            style="color: #FF6B00 !important;"
+          >
+            Mes Commandes
+          </h2>
+
+          <span
+            class="badge rounded-pill px-3 py-2 text-white shadow-sm"
+            style="background-color: #FF6B00;"
+          >
+            {{ orders.length }} commande(s)
+          </span>
+
+        </div>
+
+        <p class="text-muted small mb-0 mt-1">
+          Suivez l'historique, mettez à jour vos données et gérez vos
+          livraisons en temps réel.
+        </p>
+
+      </div>
+
+      <a
+        routerLink="/orders/add"
+        class="btn text-white fw-semibold shadow-sm px-4 py-2 rounded-3"
+        style="background-color: #FF6B00; border: none;"
+      >
+        <i class="bi bi-plus-lg me-1"></i>
+        Ajouter une commande
+      </a>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- AUCUNE COMMANDE -->
+    <!-- ================================= -->
+
+    <div
+      *ngIf="orders.length === 0"
+      class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white"
+    >
+
+      <div class="card-body">
+
+        <div class="mb-3">
+          <i class="bi bi-box-seam display-1 text-muted opacity-50"></i>
+        </div>
+
+        <h5 class="fw-bold text-secondary">
+          Aucune commande pour le moment
+        </h5>
+
+        <p class="text-muted small">
+          Vos commandes passées et en cours apparaîtront ici.
+        </p>
+
+        <a
+          routerLink="/orders/add"
+          class="btn btn-outline-warning btn-sm mt-2 rounded-pill fw-semibold"
+        >
+          Créer ma première commande
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- LISTE DES COMMANDES -->
+    <!-- ================================= -->
+
+    <div
+      class="row g-4"
+      *ngIf="orders.length > 0"
+    >
+
+      <div
+        class="col-12 col-md-6 col-lg-4"
+        *ngFor="let order of orders"
+      >
+
+        <div
+          class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden position-relative hover-shadow"
+        >
+
+
+          <!-- ================================= -->
+          <!-- CARD HEADER -->
+          <!-- ================================= -->
+
+          <div
+            class="card-header bg-light bg-opacity-50 border-bottom d-flex justify-content-between align-items-center p-3"
+          >
+
+            <span class="text-muted small fw-semibold">
+
+              <i class="bi bi-calendar3 me-1"></i>
+
+              {{ order.date | date:'dd/MM/yyyy HH:mm' }}
+
+            </span>
+
+
+            <!-- Badge statut -->
+
+            <span
+              class="badge px-2 py-1 rounded-2 small fw-bold"
+              [ngClass]="{
+                'bg-warning-subtle text-warning-emphasis':
+                  order.status === 'PENDING',
+
+                'bg-info-subtle text-info-emphasis':
+                  order.status === 'IN_DELIVERY',
+
+                'bg-primary-subtle text-primary-emphasis':
+                  order.status === 'DELIVERED',
+
+                'bg-success-subtle text-success-emphasis':
+                  order.status === 'CONFIRMED'
+              }"
+            >
+
+              {{ order.status }}
+
+            </span>
+
+          </div>
+
+
+          <!-- ================================= -->
+          <!-- CARD BODY -->
+          <!-- ================================= -->
+
+          <div class="card-body p-4">
+
+
+            <!-- Produit & quantité -->
+
+            <div
+              class="mb-3 d-flex justify-content-between align-items-start"
+            >
+
+              <div>
+
+                <h6 class="fw-bold m-0 text-dark fs-5">
+                  {{ order.product }}
+                </h6>
+
+                <small class="text-muted">
+                  Réf: #{{ order.id }}
+                </small>
+
+              </div>
+
+
+              <span
+                class="badge bg-light text-dark border px-2 py-1"
+              >
+
+                Qté:
+
+                <strong style="color: #FF6B00;">
+                  {{ order.quantity }}
+                </strong>
+
+              </span>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- STEPPER -->
+            <!-- ================================= -->
+
+            <div class="my-4">
+
+              <div
+                class="d-flex justify-content-between position-relative stepper-wrapper"
+              >
+
+                <div class="stepper-line"></div>
+
+
+                <!-- Étape 1 -->
+
+                <div class="stepper-step text-center active">
+
+                  <div class="stepper-icon">
+                    1
+                  </div>
+
+                  <small class="stepper-label">
+                    Créée
+                  </small>
+
+                </div>
+
+
+                <!-- Étape 2 -->
+
+                <div
+                  class="stepper-step text-center"
+                  [class.active]="
+                    order.status === 'IN_DELIVERY' ||
+                    order.status === 'DELIVERED' ||
+                    order.status === 'CONFIRMED'
+                  "
+                >
+
+                  <div class="stepper-icon">
+                    2
+                  </div>
+
+                  <small class="stepper-label">
+                    Livrée
+                  </small>
+
+                </div>
+
+
+                <!-- Étape 3 -->
+
+                <div
+                  class="stepper-step text-center"
+                  [class.active]="
+                    order.status === 'CONFIRMED'
+                  "
+                >
+
+                  <div class="stepper-icon">
+                    3
+                  </div>
+
+                  <small class="stepper-label">
+                    Confirmée
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <hr class="text-muted opacity-25 my-3">
+
+
+            <!-- ================================= -->
+            <!-- INFORMATIONS LIVRAISON -->
+            <!-- ================================= -->
+
+            <div class="d-flex flex-column gap-2 mb-2">
+
+              <div>
+
+                <small class="text-muted d-block fw-semibold">
+                  Adresse de livraison :
+                </small>
+
+                <small class="text-dark fw-medium">
+                  📍 {{ order.deliveryAddress }}
+                </small>
+
+              </div>
+
+
+              <div>
+
+                <small class="text-muted d-block fw-semibold">
+                  Lieu de récupération :
+                </small>
+
+                <small class="text-dark fw-medium">
+                  🗺️ {{ order.pickupLocation }}
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- ================================= -->
+          <!-- CARD FOOTER -->
+          <!-- ================================= -->
+
+          <div class="card-footer bg-white border-0 pb-3 pt-0">
+
+
+            <!-- ================================= -->
+            <!-- MESSAGE -->
+            <!-- ================================= -->
+
+            <div
+              class="alert alert-light border-0 small text-muted py-2 px-3 mb-3 rounded-3"
+            >
+
+              <i class="bi bi-info-circle me-1"></i>
+
+
+              <!-- PENDING / ASSIGNED -->
+
+              <span
+                *ngIf="
+                  order.status !== 'IN_DELIVERY' &&
+                  order.status !== 'DELIVERED' &&
+                  order.status !== 'CONFIRMED'
+                "
+              >
+                Vous pouvez modifier ou annuler cette commande tant
+                qu'elle n'est pas en livraison.
+              </span>
+
+
+              <!-- IN_DELIVERY -->
+
+              <span
+                *ngIf="order.status === 'IN_DELIVERY'"
+              >
+                Votre commande est actuellement en cours de livraison.
+                La modification et la suppression sont désactivées.
+              </span>
+
+
+              <!-- DELIVERED -->
+
+              <span
+                *ngIf="order.status === 'DELIVERED'"
+              >
+                Le colis est arrivé !
+                Confirmez la réception pour pouvoir évaluer le livreur.
+              </span>
+
+
+              <!-- CONFIRMED -->
+
+              <span
+                *ngIf="order.status === 'CONFIRMED'"
+              >
+                Commande clôturée.
+                Vous pouvez maintenant payer les frais de livraison
+                et évaluer le livreur.
+              </span>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- BOUTONS D'ACTION -->
+            <!-- ================================= -->
+
+            <div
+              class="d-flex justify-content-end gap-2 flex-wrap"
+            >
+
+
+              <!-- ================================= -->
+              <!-- SUPPRIMER -->
+              <!-- ================================= -->
+
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm rounded-3"
+                title="Supprimer définitivement cette commande de votre historique"
+
+                [disabled]="
+                  order.status === 'IN_DELIVERY' ||
+                  order.status === 'DELIVERED' ||
+                  order.status === 'CONFIRMED'
+                "
+
+                (click)="deleteOrderId(order.id)"
+              >
+
+                <i class="bi bi-trash me-1"></i>
+
+                Supprimer
+
+              </button>
+
+
+              <!-- ================================= -->
+              <!-- MODIFIER -->
+              <!-- ================================= -->
+
+              <button
+                type="button"
+                class="btn btn-outline-warning btn-sm rounded-3"
+                title="Modifier les informations"
+
+                [disabled]="
+                  order.status === 'IN_DELIVERY' ||
+                  order.status === 'DELIVERED' ||
+                  order.status === 'CONFIRMED'
+                "
+
+                (click)="editOrder(order)"
+              >
+
+                <i class="bi bi-pencil me-1"></i>
+
+                Modifier
+
+              </button>
+
+
+              <!-- ================================= -->
+              <!-- CONFIRMER RÉCEPTION -->
+              <!-- ================================= -->
+
+              <button
+                *ngIf="order.status === 'DELIVERED'"
+                type="button"
+                class="btn btn-success btn-sm rounded-3 shadow-sm"
+                title="Cliquez ici si vous avez bien reçu votre colis"
+                (click)="confirmOrder(order.id)"
+              >
+
+                <i class="bi bi-check-circle me-1"></i>
+
+                J'ai reçu ma commande
+
+              </button>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- PAIEMENT -->
+            <!-- ================================= -->
+
+            <div
+              *ngIf="order.status === 'CONFIRMED'"
+              class="action-buttons-container mt-3"
+            >
+
+              <div
+                class="d-flex flex-column gap-2 mb-2"
+              >
+
+
+                <!-- CASH -->
+
+<button
+  type="button"
+  class="btn btn-success btn-sm rounded-3 shadow-sm"
+  [disabled]="order.paid === true"
+  (click)="payerLivraison(order, 'CASH')">
+
+  💵 Payer en cash —
+  {{ order.deliveryFee }} DT
+
+</button>
+
+
+                <!-- CARTE -->
+
+             <button
+  type="button"
+  class="btn btn-primary btn-sm rounded-3 shadow-sm"
+  [disabled]="order.paid === true"
+  (click)="payerLivraison(order, 'CARD')">
+
+  💳 Payer par carte —
+  {{ order.deliveryFee }} DT
+
+</button>
+
+
+                <!-- MESSAGE APRÈS PAIEMENT -->
+
+                <div
+                  *ngIf="order.paid"
+                  class="alert alert-success py-2 px-3 mb-0 small rounded-3"
+                >
+
+                  <i class="bi bi-check-circle-fill me-1"></i>
+
+                  Paiement effectué.
+
+                  <br>
+
+                  <span>
+                    📧 Le reçu a été envoyé automatiquement à votre adresse email.
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- ÉVALUER LE LIVREUR -->
+            <!-- ================================= -->
+
+            <div
+              *ngIf="
+                order.status === 'CONFIRMED' &&
+                !evaluatedOrders.includes(order.id)
+              "
+              class="mt-2"
+            >
+
+              <button
+                type="button"
+                class="btn btn-rate w-100 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2"
+                title="Donnez une note de 1 à 5 et un commentaire sur la livraison"
+                (click)="evaluerLivreur(order)"
+              >
+
+                <span class="btn-icon star-icon">
+                  ⭐
+                </span>
+
+                <span>
+                  Évaluer le livreur
+                </span>
+
+              </button>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- DÉJÀ ÉVALUÉE -->
+            <!-- ================================= -->
+
+            <button
+              *ngIf="
+                order.status === 'CONFIRMED' &&
+                evaluatedOrders.includes(order.id)
+              "
+              type="button"
+              class="btn btn-warning btn-sm rounded-3 shadow-sm text-dark fw-semibold opacity-50 mt-2"
+              disabled
+              title="Cette commande a déjà été évaluée"
+            >
+
+              ⭐
+
+              Déjà évaluée
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- FORMULAIRE MODIFICATION -->
+    <!-- ================================= -->
+
+    <div
+      *ngIf="editMode && selectedOrder"
+      class="card border-0 shadow-lg rounded-4 bg-white mt-5 p-4 border-start border-4 border-warning"
+    >
+
+      <h4
+        class="fw-bold mb-2"
+        style="color: #FF6B00;"
+      >
+
+        Modifier la commande #{{ selectedOrder.id }}
+
+      </h4>
+
+
+      <p class="text-muted small mb-4">
+
+        Ajustez les détails de votre commande ci-dessous puis validez.
+
+      </p>
+
+
+      <div class="row g-3">
+
+
+        <!-- Produit -->
+
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Produit
+          </label>
+
+          <input
+            type="text"
+            class="form-control rounded-3"
+            [(ngModel)]="selectedOrder.product"
+          >
+
+        </div>
+
+
+        <!-- Quantité -->
+
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Quantité
+          </label>
+
+          <input
+            type="number"
+            class="form-control rounded-3"
+            [(ngModel)]="selectedOrder.quantity"
+          >
+
+        </div>
+
+
+        <!-- Adresse livraison -->
+
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Adresse de livraison
+          </label>
+
+          <input
+            type="text"
+            class="form-control rounded-3"
+            [(ngModel)]="selectedOrder.deliveryAddress"
+          >
+
+        </div>
+
+
+        <!-- Lieu récupération -->
+
+        <div class="col-md-6">
+
+          <label class="form-label fw-semibold">
+            Lieu de récupération
+          </label>
+
+          <input
+            type="text"
+            class="form-control rounded-3"
+            [(ngModel)]="selectedOrder.pickupLocation"
+          >
+
+        </div>
+
+      </div>
+
+
+      <!-- Boutons -->
+
+      <div class="d-flex gap-2 mt-4">
+
+        <button
+          type="button"
+          class="btn text-white fw-semibold px-4 rounded-3"
+          style="background-color: #FF6B00;"
+          (click)="updateOrder(selectedOrder.id, selectedOrder)"
+        >
+
+          Enregistrer les modifications
+
+        </button>
+
+
+        <button
+          type="button"
+          class="btn btn-light border rounded-3"
+          (click)="cancelEdit()"
+        >
+
+          Annuler
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- FORMULAIRE ÉVALUATION -->
+    <!-- ================================= -->
+
+    <div
+      *ngIf="selectedOrder && !editMode"
+      class="card border-0 shadow-lg rounded-4 mt-4 bg-white border-start border-4 border-warning"
+    >
+
+      <div class="card-body p-4">
+
+        <h5 class="fw-bold mb-1">
+          ⭐ Évaluer le livreur
+        </h5>
+
+
+        <p class="text-muted small mb-4">
+
+          Partagez votre expérience pour la commande
+          #{{ selectedOrder.id }}
+
+        </p>
+
+
+        <div class="row g-3">
+
+
+          <!-- NOTE -->
+
+          <div class="col-md-4">
+
+            <label class="form-label fw-semibold">
+              Note globale
+            </label>
+
+            <select
+              class="form-select rounded-3"
+              [(ngModel)]="evaluationNote"
+            >
+
+              <option [ngValue]="1">
+                ⭐ 1 / 5 (Très mauvais)
+              </option>
+
+              <option [ngValue]="2">
+                ⭐⭐ 2 / 5 (Moyen)
+              </option>
+
+              <option [ngValue]="3">
+                ⭐⭐⭐ 3 / 5 (Satisfaisant)
+              </option>
+
+              <option [ngValue]="4">
+                ⭐⭐⭐⭐ 4 / 5 (Très bon)
+              </option>
+
+              <option [ngValue]="5">
+                ⭐⭐⭐⭐⭐ 5 / 5 (Excellent)
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- COMMENTAIRE -->
+
+          <div class="col-md-8">
+
+            <label class="form-label fw-semibold">
+              Commentaire
+            </label>
+
+            <textarea
+              class="form-control rounded-3"
+              rows="3"
+              placeholder="Ex: Livreur très ponctuel et poli..."
+              [(ngModel)]="evaluationCommentaire"
+            ></textarea>
+
+          </div>
+
+        </div>
+
+
+        <!-- Boutons évaluation -->
+
+        <div class="d-flex gap-2 mt-4">
+
+          <button
+            type="button"
+            class="btn btn-warning fw-semibold rounded-3 px-4"
+            (click)="envoyerEvaluation()"
+          >
+
+            ⭐
+
+            Envoyer l'évaluation
+
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-light border rounded-3"
+            (click)="annulerEvaluation()"
+          >
+
+            Annuler
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

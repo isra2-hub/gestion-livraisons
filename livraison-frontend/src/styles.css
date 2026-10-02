@@ -1,0 +1,165 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --wassel-orange: #ff6b00;
+  --wassel-orange-hover: #e56000;
+  --app-bg: #ffffff;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f8f9fa;
+  --app-text: #212529;
+  --app-text-muted: #6c757d;
+  --app-border: #dee2e6;
+  --app-input-bg: #ffffff;
+  --app-input-text: #212529;
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--app-text);
+  --bs-emphasis-color: var(--app-text);
+  --bs-secondary-color: var(--app-text-muted);
+  --bs-tertiary-color: var(--app-text-muted);
+  --bs-secondary-bg: var(--app-surface-muted);
+  --bs-tertiary-bg: var(--app-surface-muted);
+  --bs-border-color: var(--app-border);
+  --bs-card-bg: var(--app-surface);
+  --bs-card-color: var(--app-text);
+  --bs-table-color: var(--app-text);
+  --bs-table-bg: var(--app-surface);
+  --bs-table-border-color: var(--app-border);
+}
+
+:root[data-bs-theme='dark'] {
+  color-scheme: dark;
+  --app-bg: #121212;
+  --app-surface: #1e1e1e;
+  --app-surface-muted: #282828;
+  --app-text: #f5f5f5;
+  --app-text-muted: #b8b8b8;
+  --app-border: #454545;
+  --app-input-bg: #202020;
+  --app-input-text: #f5f5f5;
+  --bs-body-bg: var(--app-bg);
+  --bs-body-color: var(--app-text);
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: var(--app-text-muted);
+  --bs-tertiary-color: var(--app-text-muted);
+  --bs-secondary-bg: var(--app-surface-muted);
+  --bs-tertiary-bg: var(--app-surface-muted);
+  --bs-border-color: var(--app-border);
+  --bs-card-bg: var(--app-surface);
+  --bs-card-color: var(--app-text);
+  --bs-table-color: var(--app-text);
+  --bs-table-bg: var(--app-surface);
+  --bs-table-border-color: var(--app-border);
+  --bs-link-color: #ff9a59;
+  --bs-link-hover-color: #ffb17f;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+body.dark-mode :is(.bg-white, .bg-light, .app-footer, .login-wrapper, .form-wrapper, .how-it-works-section) {
+  background-color: var(--app-bg) !important;
+  color: var(--app-text);
+}
+
+body.dark-mode :is(.card, .card-body, .card-header, .card-3d-light, .card-custom, .hero-card-3d, .step-card, .recent-orders, .metric-card) {
+  background-color: var(--app-surface) !important;
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+body.dark-mode .navbar {
+  background-color: var(--app-surface) !important;
+}
+
+body.dark-mode :is(.form-control, .custom-input, input:not([type='button']):not([type='submit']):not([type='reset']), select, textarea) {
+  background-color: var(--app-input-bg) !important;
+  color: var(--app-input-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+body.dark-mode :is(.form-control, .custom-input, input, textarea)::placeholder {
+  color: var(--app-text-muted);
+}
+
+body.dark-mode .btn-outline-secondary {
+  --bs-btn-color: var(--app-text);
+  --bs-btn-border-color: #8c8c8c;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: #343434;
+  --bs-btn-hover-border-color: #a6a6a6;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: #454545;
+  --bs-btn-active-border-color: #a6a6a6;
+}
+
+body.dark-mode .btn-outline-secondary:hover {
+  background-color: #343434;
+  color: var(--app-text);
+}
+
+body.dark-mode :is(.text-dark, .text-body, .text-black) {
+  color: var(--app-text) !important;
+}
+
+body.dark-mode .text-muted {
+  color: var(--app-text-muted) !important;
+}
+
+body.dark-mode :is(.table, table) {
+  --bs-table-color: var(--app-text);
+  --bs-table-bg: var(--app-surface);
+  --bs-table-border-color: var(--app-border);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+body.dark-mode :is(th, td) {
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+body.dark-mode :is(.stepper-line, .stepper-icon, .btn-wassel-secondary, .btn-reset-custom, .badge-wassel, .feature-icon, .btn-receipt) {
+  background-color: var(--app-surface-muted) !important;
+  color: var(--app-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+body.dark-mode :is(.badge-wassel, .feature-icon, .btn-receipt) {
+  color: #ff9a59 !important;
+}
+
+body.dark-mode :is(.btn-wassel-secondary, .btn-reset-custom):hover {
+  background-color: #343434 !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode :is(.stepper-label, .step-number) {
+  color: var(--app-text-muted);
+}
+
+body.dark-mode .decor-shape {
+  opacity: 0.2;
+}
+
+body.dark-mode .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition * {
+    transition-duration: 0.01ms !important;
+  }
+}

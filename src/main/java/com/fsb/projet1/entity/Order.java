@@ -27,8 +27,16 @@ private String product;
 @Min(value = 1, message = "Quantity must be at least 1")
 private int quantity;
 
+@NotBlank(message = "Pickup location is required")
+private String pickupLocation;
+
+@NotBlank(message = "Delivery address is required")
+private String deliveryAddress;
+
 
     private LocalDateTime date;
+private double deliveryFee = 8.0;
+
     @Enumerated(EnumType.STRING)
 private OrderStatus status;
 @ManyToOne 
@@ -64,6 +72,22 @@ public void setLivreur(User livreur) {
         this.quantity = quantity;
     }
 
+    public String getPickupLocation() {
+        return pickupLocation;
+    }
+
+    public void setPickupLocation(String pickupLocation) {
+        this.pickupLocation = pickupLocation;
+    }
+
+    public String getDeliveryAddress() {
+        return deliveryAddress;
+    }
+
+    public void setDeliveryAddress(String deliveryAddress) {
+        this.deliveryAddress = deliveryAddress;
+    }
+
     public LocalDateTime getDate() {
         return date;
     }
@@ -84,4 +108,13 @@ public OrderStatus getStatus() {
     public void setUser(User user) {
         this.user = user;
     }
+
+
+public double getDeliveryFee() {
+    return deliveryFee;
+}
+
+public void setDeliveryFee(double deliveryFee) {
+    this.deliveryFee = deliveryFee;
+}
 }

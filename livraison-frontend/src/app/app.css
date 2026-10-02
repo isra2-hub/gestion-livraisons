@@ -1,0 +1,38 @@
+:host {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.app-main {
+	flex: 1 0 auto;
+}
+
+.app-footer {
+	flex-shrink: 0;
+	padding: 1rem 0;
+	border-top: 1px solid #eaeaea;
+	background: #fff;
+	color: #6c757d;
+	font-size: 0.875rem;
+}
+
+.app-footer-inner {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+
+.app-footer-brand {
+	color: #ff6b00;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+	.app-footer-inner {
+		flex-direction: column;
+		text-align: center;
+	}
+}

@@ -1,0 +1,209 @@
+/* --- CONFIGURATION GÉNÉRALE & COULEURS --- */
+:root {
+  --wassel-orange: #FF6B00;
+  --wassel-orange-hover: #E56000;
+  --wassel-bg-light: #FAFAFA;
+}
+
+body {
+  background-color: var(--wassel-bg-light);
+  color: #2D3748;
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+.text-orange {
+  color: var(--wassel-orange);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- DECORATIONS EN FOND 3D PASTEL --- */
+.decor-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.55;
+  z-index: 1;
+  animation: floatShape 10s ease-in-out infinite alternate;
+}
+
+.shape-hero-1 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #FFE2CE 0%, #FFB07C 100%);
+  top: -80px;
+  left: -80px;
+}
+
+.shape-hero-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #FFF0E6 0%, #FFD1B3 100%);
+  bottom: 0px;
+  right: -100px;
+  animation-delay: -4s;
+}
+
+/* --- BADGES & BOUTONS CORRIGÉS --- */
+.badge-wassel {
+  background-color: #FFEFE5;
+  color: var(--wassel-orange);
+  display: inline-block;
+}
+
+/* Bouton Principal (Créer un compte / Mes commandes) */
+.btn-wassel-primary {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF8533 100%);
+  color: #FFFFFF !important;
+  border: none;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-wassel-primary:hover {
+  background: linear-gradient(135deg, #E56000 0%, #FF751A 100%);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255, 107, 0, 0.42);
+}
+
+.btn-wassel-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
+}
+
+.btn-wassel-primary .btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.btn-wassel-primary:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Bouton Secondaire (Se connecter / Ajouter une commande) */
+.btn-wassel-secondary {
+  background-color: #FFFFFF;
+  color: #2D3748 !important;
+  border: 2px solid #E2E8F0;
+  font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.btn-wassel-secondary:hover {
+  border-color: #FF6B00;
+  color: #FF6B00 !important;
+  background-color: #FFF8F3;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(255, 107, 0, 0.12);
+}
+
+.btn-wassel-secondary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* --- CARTE D'ILLUSTRATION 3D --- */
+.hero-card-3d {
+  width: 280px;
+  height: 280px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 
+    0 30px 60px rgba(255, 107, 0, 0.12),
+    0 10px 20px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.scooter-floating {
+  font-size: 8rem;
+  animation: bounceScooter 3s ease-in-out infinite;
+}
+
+.floating-stat-badge {
+  position: absolute;
+  bottom: 10px;
+  right: 15%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  animation: floatStat 4s ease-in-out infinite alternate;
+}
+
+.badge-icon {
+  width: 42px;
+  height: 42px;
+  background-color: #FFEFE5;
+  font-size: 1.2rem;
+}
+
+/* --- SECTION ÉTAPES (HOW IT WORKS) --- */
+.how-it-works-section {
+  background-color: #F8FAFC;
+  border-top: 1px solid #EDF2F7;
+}
+
+.step-card {
+  position: relative;
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.03),
+    0 3px 10px rgba(0, 0, 0, 0.02);
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 25px 50px rgba(255, 107, 0, 0.1),
+    0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+.step-number {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #F1F5F9;
+  transition: color 0.3s ease;
+}
+
+.step-card:hover .step-number {
+  color: #FFE3D1;
+}
+
+.icon-box {
+  font-size: 3.5rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.step-card:hover .icon-box {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* --- ANIMATIONS --- */
+@keyframes floatShape {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-30px) rotate(8deg); }
+}
+
+@keyframes bounceScooter {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-3deg); }
+}
+
+@keyframes floatStat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-10px); }
+}

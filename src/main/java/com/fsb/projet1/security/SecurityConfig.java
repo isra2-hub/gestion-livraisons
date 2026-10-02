@@ -1,10 +1,15 @@
 package com.fsb.projet1.security;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import org.springframework.http.HttpMethod;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -13,8 +18,51 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
 @Configuration
 public class SecurityConfig {
+
+    // ==========================================
+    // CORS
+    // ==========================================
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(
+                List.of("http://localhost:4200")
+        );
+
+        configuration.setAllowedMethods(
+                List.of(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "DELETE",
+                        "OPTIONS"
+                )
+        );
+
+        configuration.setAllowedHeaders(
+                List.of("*")
+        );
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration(
+                "/**",
+                configuration
+        );
+
+        return source;
+    }
+
 
     // ==========================================
     // PASSWORD ENCODER
@@ -22,6 +70,7 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
+
         return new BCryptPasswordEncoder();
     }
 
@@ -50,7 +99,8 @@ public class SecurityConfig {
 
     @Bean
     public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config) throws Exception {
+            AuthenticationConfiguration config)
+            throws Exception {
 
         return config.getAuthenticationManager();
     }
@@ -68,19 +118,23 @@ public class SecurityConfig {
 
         http
 
-            // CSRF désactivé pour notre API
+            // ==========================================
+            // CSRF
+            // ==========================================
+
             .csrf(csrf -> csrf.disable())
+
+
+            // ==========================================
+            // CORS
+            // ==========================================
+
+            .cors(Customizer.withDefaults())
 
 
             // ==========================================
             // JWT FILTER
             // ==========================================
-
-            // Notre JwtFilter va lire:
-            //
-            // Authorization: Bearer <JWT>
-            //
-            // et identifier l'utilisateur.
 
             .addFilterBefore(
                     jwtFilter,
@@ -94,62 +148,119 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                // Login et Register accessibles sans JWT
-                .requestMatchers(
-                        "/auth/register",
-                        "/auth/login"
-                ).permitAll()
+
+                    // ==========================================
+                    // OPTIONS
+                    // ==========================================
+
+                    .requestMatchers(
+                            HttpMethod.OPTIONS,
+                            "/**"
+                    ).permitAll()
 
 
-                // Swagger accessible sans JWT
-                .requestMatchers(
-                        "/swagger-ui/**",
-                        "/v3/api-docs/**"
-                ).permitAll()
+                    // ==========================================
+                    // AUTH
+                    // ==========================================
+
+                    .requestMatchers(
+                            "/auth/login",
+                            "/auth/register",
+                            "/auth/forgot-password",
+                            "/auth/reset-password"
+                    ).permitAll()
 
 
-                // ADMIN
-                .requestMatchers(
-                        "/orders/*/assign-livreur/*"
-                ).hasRole("ADMIN")
+                    // ==========================================
+                    // SWAGGER
+                    // ==========================================
 
-                .requestMatchers(
-                        "/orders/history/**"
-                ).hasRole("ADMIN")
-
-                .requestMatchers(
-                        "/admin/**"
-                ).hasRole("ADMIN")
+                    .requestMatchers(
+                            "/swagger-ui/**",
+                            "/v3/api-docs/**"
+                    ).permitAll()
 
 
-                // LIVREUR
-                .requestMatchers(
-                        "/orders/livreur-orders"
-                ).hasRole("LIVREUR")
+                    // ==========================================
+                    // ADMIN USERS
+                    // ==========================================
 
-                .requestMatchers(
-                        "/orders/*/update-status/*"
-                ).hasRole("LIVREUR")
+                    .requestMatchers(
+                            "/users/clients"
+                    ).hasRole("ADMIN")
 
-
-                // USER
-                .requestMatchers(
-                        "/orders/**"
-                ).hasRole("USER")
+                    .requestMatchers(
+                            "/users/livreurs"
+                    ).hasRole("ADMIN")
 
 
-                // Toute autre requête doit être authentifiée
-                .anyRequest().authenticated()
-            )
+                    // ==========================================
+                    // ADMIN ORDERS
+                    // ==========================================
+
+                    .requestMatchers(
+                            HttpMethod.PUT,
+                            "/orders/*/assign-livreur/*"
+                    ).hasRole("ADMIN")
+
+                    .requestMatchers(
+                            "/orders/history/**"
+                    ).hasRole("ADMIN")
+
+                    .requestMatchers(
+                            "/admin/**"
+                    ).hasRole("ADMIN")
+
+
+                    // ==========================================
+                    // LIVREUR
+                    // ==========================================
+
+                    .requestMatchers(
+                            "/orders/livreur-orders"
+                    ).hasRole("LIVREUR")
+
+                    .requestMatchers(
+                            HttpMethod.PUT,
+                            "/orders/*/update-status/*"
+                    ).hasRole("LIVREUR")
+
+.requestMatchers("/chatbot/**").permitAll()
+                    // ==========================================
+                    // GET ONE ORDER
+                    // ADMIN + USER
+                    // ==========================================
+.requestMatchers(
+    HttpMethod.PUT,
+    "/orders/*/confirm"
+).hasRole("USER")
+                    .requestMatchers(
+                            HttpMethod.GET,
+                            "/orders/*"
+                    ).hasAnyRole("ADMIN", "USER")
+
+
+                    // ==========================================
+                    // USER ORDERS
+                    // ==========================================
+.requestMatchers("/notifications/**").authenticated()
+                    .requestMatchers(
+                            "/orders/**"
+                    ).hasAnyRole("USER", "ADMIN")
+.requestMatchers("/wallet/**").hasRole("LIVREUR")
+.requestMatchers("/payements/**")
+                    // ==========================================
+                    // RESTEP
+                    // ==========================================
+
+                    .authenticated()
+            .anyRequest().authenticated()
+                )
 
 
             // ==========================================
-            // JWT = STATELESS
+            // STATELESS
             // ==========================================
-
-            // ❌ Pas de Session
-            // ❌ Pas de JSESSIONID
-            // ✅ Chaque requête utilise son JWT
 
             .sessionManagement(session ->
                     session.sessionCreationPolicy(
@@ -158,39 +269,6 @@ public class SecurityConfig {
             );
 
 
-        /*
-        ==========================================
-        ANCIEN CODE SESSION
-        ==========================================
-
-        On ne l'utilise plus avec JWT.
-
-        .logout(logout -> logout
-                .logoutUrl("/auth/logout")
-                .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID")
-        );
-
-        ==========================================
-        */
-
         return http.build();
     }
-
-
-    /*
-    ==========================================
-    ANCIEN CODE SESSION
-    ==========================================
-
-    On ne veut plus sauvegarder
-    SecurityContext dans HTTP Session.
-
-    @Bean
-    public SecurityContextRepository securityContextRepository() {
-        return new HttpSessionSecurityContextRepository();
-    }
-
-    ==========================================
-    */
 }

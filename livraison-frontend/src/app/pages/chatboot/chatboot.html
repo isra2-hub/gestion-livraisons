@@ -1,0 +1,156 @@
+<!-- ===================================== -->
+<!-- BOUTON CHATBOT -->
+<!-- ===================================== -->
+
+<button
+  *ngIf="!isOpen"
+  type="button"
+  class="chatbot-button shadow-lg"
+  (click)="toggleChat()"
+  aria-label="Ouvrir le chatbot">
+
+  🤖
+
+</button>
+
+
+<!-- ===================================== -->
+<!-- FENÊTRE CHAT -->
+<!-- ===================================== -->
+
+<div
+  *ngIf="isOpen"
+  class="chatbot-window shadow-lg">
+
+  <!-- HEADER -->
+
+  <div class="chatbot-header">
+
+    <div class="d-flex align-items-center">
+
+      <div class="bot-avatar me-2">
+        🤖
+      </div>
+
+      <div>
+
+        <div class="fw-bold">
+          Wassel Assistant
+        </div>
+
+        <div class="chat-status">
+          <span class="status-dot"></span>
+          En ligne
+        </div>
+
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="chat-close"
+      (click)="toggleChat()"
+      aria-label="Fermer">
+
+      ×
+
+    </button>
+
+  </div>
+
+
+  <!-- MESSAGES -->
+
+  <div class="chatbot-messages">
+
+    <!-- MESSAGE PAR MESSAGE -->
+
+    <div
+      *ngFor="let message of messages"
+      class="message-row"
+      [ngClass]="{
+        'user-row': message.sender === 'user',
+        'bot-row': message.sender === 'bot'
+      }">
+
+      <!-- AVATAR BOT -->
+
+      <div
+        *ngIf="message.sender === 'bot'"
+        class="message-avatar">
+
+        🤖
+
+      </div>
+
+
+      <!-- MESSAGE -->
+
+      <div
+        class="message-bubble"
+        [ngClass]="{
+          'user-message': message.sender === 'user',
+          'bot-message': message.sender === 'bot'
+        }">
+
+        {{ message.text }}
+
+      </div>
+
+    </div>
+
+
+    <!-- TYPING -->
+
+    <div
+      *ngIf="loading"
+      class="message-row bot-row">
+
+      <div class="message-avatar">
+        🤖
+      </div>
+
+      <div class="message-bubble bot-message typing">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- INPUT -->
+
+  <div class="chatbot-input">
+
+    <form
+      class="d-flex align-items-center gap-2"
+      (ngSubmit)="sendMessage()">
+
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="userMessage"
+        name="userMessage"
+        placeholder="Écrivez votre message..."
+        autocomplete="off">
+
+      <button
+        type="submit"
+        class="send-button"
+        [disabled]="loading || !userMessage.trim()">
+
+        ➤
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,263 @@
+<div class="container py-5">
+
+  <!-- TITRE -->
+  <div class="text-center mb-4">
+
+    <h2 class="fw-bold text-wassel">
+      <i class="bi bi-person-plus-fill me-2"></i>
+      Ajouter un livreur
+    </h2>
+
+    <p class="text-muted">
+      Créer un nouveau compte livreur
+    </p>
+
+  </div>
+
+
+  <!-- FORMULAIRE -->
+  <div class="row justify-content-center">
+
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-body p-4 p-md-5">
+
+          <form (ngSubmit)="addLivreur()">
+
+            <!-- ========================= -->
+            <!-- NOM -->
+            <!-- ========================= -->
+
+            <div class="mb-3">
+
+              <label
+                for="name"
+                class="form-label fw-semibold">
+                Nom complet
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-person"></i>
+                </span>
+
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-control"
+                  placeholder="Ex : Mohamed Ali"
+                  [(ngModel)]="name"
+                  required>
+
+              </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- EMAIL -->
+            <!-- ========================= -->
+
+            <div class="mb-3">
+
+              <label
+                for="email"
+                class="form-label fw-semibold">
+                Email
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-envelope"></i>
+                </span>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="livreur@example.com"
+                  [(ngModel)]="email"
+                  required>
+
+              </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- TELEPHONE -->
+            <!-- ========================= -->
+
+            <div class="mb-3">
+
+              <label
+                for="phone"
+                class="form-label fw-semibold">
+                Téléphone
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-telephone"></i>
+                </span>
+
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-control"
+                  placeholder="Ex : 20 123 456"
+                  [(ngModel)]="phone"
+                  required>
+
+              </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- MOT DE PASSE -->
+            <!-- ========================= -->
+
+            <div class="mb-3">
+
+              <label
+                for="password"
+                class="form-label fw-semibold">
+                Mot de passe
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-lock"></i>
+                </span>
+
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-control"
+                  placeholder="••••••••"
+                  [(ngModel)]="password"
+                  required>
+
+              </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- CONFIRMATION MOT DE PASSE -->
+            <!-- ========================= -->
+
+            <div class="mb-4">
+
+              <label
+                for="confirmPassword"
+                class="form-label fw-semibold">
+
+                Confirmer le mot de passe
+
+              </label>
+
+              <div class="input-group">
+
+                <span class="input-group-text bg-light">
+                  <i class="bi bi-lock-fill"></i>
+                </span>
+
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  class="form-control"
+                  placeholder="••••••••"
+                  [(ngModel)]="confirmPassword"
+                  required>
+
+              </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- BOUTONS -->
+            <!-- ========================= -->
+
+            <div class="d-grid gap-2">
+
+              <!-- AJOUTER -->
+              <button
+                type="submit"
+                class="btn btn-wassel btn-lg rounded-3 fw-bold">
+
+                <i class="bi bi-person-plus-fill me-2"></i>
+
+                Ajouter le livreur
+
+              </button>
+
+
+              <!-- RÉINITIALISER -->
+              <button
+                type="button"
+                class="btn btn-outline-secondary rounded-3"
+                (click)="resetForm()">
+
+                <i class="bi bi-arrow-counterclockwise me-2"></i>
+
+                Réinitialiser
+
+              </button>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- MESSAGE SUCCÈS -->
+            <!-- ========================= -->
+
+            <div
+              *ngIf="message"
+              class="alert alert-success mt-4 mb-0">
+
+              <i class="bi bi-check-circle-fill me-2"></i>
+
+              {{ message }}
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- MESSAGE ERREUR -->
+            <!-- ========================= -->
+
+            <div
+              *ngIf="errorMsg"
+              class="alert alert-danger mt-4 mb-0">
+
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+              {{ errorMsg }}
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

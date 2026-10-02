@@ -1,0 +1,341 @@
+<div class="container-fluid py-4">
+
+  <!-- ===================================== -->
+  <!-- NAVBAR -->
+  <!-- ===================================== -->
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm rounded-4 mb-4">
+
+    <div class="container">
+
+      <a
+        class="navbar-brand fw-bold"
+        routerLink="/admin/dashboard">
+        🛵 Wassel Admin
+      </a>
+
+      <div class="navbar-nav ms-auto">
+
+        <a
+          class="nav-link"
+          routerLink="/admin/dashboard">
+          Dashboard
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/orders">
+          Commandes
+        </a>
+
+        <a
+          class="nav-link active"
+          routerLink="/admin/livreurs">
+          Livreurs
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/clients">
+          Utilisateurs
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ===================================== -->
+  <!-- CONTENU -->
+  <!-- ===================================== -->
+
+  <div class="container">
+
+    <!-- Retour -->
+    <div class="mb-4">
+
+      <a
+        [routerLink]="['/admin/livreurs', livreurId]"
+        class="btn btn-outline-secondary rounded-3">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Retour au livreur
+
+      </a>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- HEADER -->
+    <!-- ===================================== -->
+
+    <div
+      class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+      <div>
+
+        <h2 class="fw-bold mb-1">
+
+          💳 Paiements du livreur
+
+        </h2>
+
+        <p class="text-muted mb-0">
+
+          Reçus et paiements effectués par les clients.
+
+        </p>
+
+      </div>
+
+      <span class="badge bg-light text-dark fs-6">
+
+        {{ payments.length }} paiement(s)
+
+      </span>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- MESSAGE ERREUR -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="message"
+      class="alert alert-danger rounded-3">
+
+      <i class="bi bi-exclamation-circle me-2"></i>
+
+      {{ message }}
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- AUCUN PAIEMENT -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="!message && payments.length === 0"
+      class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body text-center py-5">
+
+        <i
+          class="bi bi-receipt fs-1 text-muted">
+        </i>
+
+        <h5 class="fw-bold mt-3">
+
+          Aucun paiement
+
+        </h5>
+
+        <p class="text-muted mb-0">
+
+          Aucun paiement n'est encore enregistré pour ce livreur.
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- LISTE DES PAIEMENTS -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="payments.length > 0"
+      class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body p-4">
+
+        <div class="table-responsive">
+
+          <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+
+              <tr>
+
+                <th>
+                  Paiement
+                </th>
+
+                <th>
+                  Commande
+                </th>
+
+                <th>
+                  Client
+                </th>
+
+                <th>
+                  Montant
+                </th>
+
+                <th>
+                  Mode
+                </th>
+
+                <th>
+                  Date
+                </th>
+
+                <th>
+                  Statut
+                </th>
+<th>Actions</th>
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <tr
+                *ngFor="let payment of payments">
+
+
+                <!-- ID PAIEMENT -->
+
+                <td>
+
+                  <span class="fw-bold">
+
+                    #{{ payment.id }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- COMMANDE -->
+
+                <td>
+
+                  <span class="fw-semibold">
+
+                    #{{ payment.order?.id }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- CLIENT -->
+
+                <td>
+
+                  {{ payment.order?.user?.name || 'Client' }}
+
+                  <small
+                    *ngIf="payment.order?.user?.email"
+                    class="text-muted d-block">
+
+                    {{ payment.order.user.email }}
+
+                  </small>
+
+                </td>
+
+
+                <!-- MONTANT -->
+
+                <td>
+
+                  <span class="fw-bold text-success">
+
+                    {{ payment.amount | number:'1.2-2' }} DT
+
+                  </span>
+
+                </td>
+
+
+                <!-- MODE DE PAIEMENT -->
+
+                <td>
+
+                  <span class="badge bg-light text-dark">
+
+                    {{ payment.paymentMethod }}
+
+                  </span>
+
+                </td>
+
+
+                <!-- DATE -->
+
+                <td>
+
+                  {{ payment.paymentDate | date:'dd/MM/yyyy HH:mm' }}
+
+                </td>
+
+
+                <!-- STATUT -->
+
+                <td>
+
+                  <span
+                    *ngIf="payment.status === 'PAID'"
+                    class="badge bg-success">
+
+                    <i class="bi bi-check-circle-fill me-1"></i>
+
+                    PAID
+
+                  </span>
+
+
+                  <span
+                    *ngIf="payment.status !== 'PAID'"
+                    class="badge bg-warning text-dark">
+
+                    {{ payment.status }}
+
+                  </span>
+
+                </td>
+<td>
+
+  <a
+    *ngIf="payment.order?.id"
+    [routerLink]="[
+      '/admin/orders',
+      payment.order.id,
+      'history'
+    ]"
+    class="btn btn-outline-secondary btn-sm rounded-3">
+
+    <i class="bi bi-clock-history me-1"></i>
+
+    Historique
+
+  </a>
+
+</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

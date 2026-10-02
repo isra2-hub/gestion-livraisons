@@ -1,0 +1,315 @@
+<div class="container-fluid py-4">
+
+  <!-- ===================================== -->
+  <!-- NAVBAR -->
+  <!-- ===================================== -->
+
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm rounded-4 mb-4">
+
+    <div class="container">
+
+      <a
+        class="navbar-brand fw-bold"
+        routerLink="/admin/dashboard">
+        🛵 Wassel Admin
+      </a>
+
+      <div class="navbar-nav ms-auto">
+
+        <a
+          class="nav-link"
+          routerLink="/admin/dashboard">
+          Dashboard
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/orders">
+          Commandes
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/livreurs">
+          Livreurs
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/clients">
+          Utilisateurs
+        </a>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ===================================== -->
+  <!-- CONTENU -->
+  <!-- ===================================== -->
+
+  <div class="container">
+
+    <!-- Retour -->
+    <div class="mb-4">
+
+      <a
+        routerLink="/admin/orders"
+        class="btn btn-outline-secondary rounded-3">
+
+        <i class="bi bi-arrow-left me-1"></i>
+
+        Retour aux commandes
+
+      </a>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- HEADER -->
+    <!-- ===================================== -->
+
+    <div
+      class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+
+      <div>
+
+        <h2 class="fw-bold mb-1">
+
+          <i class="bi bi-clock-history me-2"></i>
+
+          Historique de la commande
+
+        </h2>
+
+        <p class="text-muted mb-0">
+
+          Suivi des changements de statut de la commande.
+
+        </p>
+
+      </div>
+
+      <span class="badge bg-light text-dark fs-6">
+
+        Commande #{{ orderId }}
+
+      </span>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- ERREUR -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="message"
+      class="alert alert-danger rounded-3">
+
+      <i class="bi bi-exclamation-circle me-2"></i>
+
+      {{ message }}
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- AUCUN HISTORIQUE -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="!message && history.length === 0"
+      class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body text-center py-5">
+
+        <i
+          class="bi bi-clock-history fs-1 text-muted">
+        </i>
+
+        <h5 class="fw-bold mt-3">
+
+          Aucun historique
+
+        </h5>
+
+        <p class="text-muted mb-0">
+
+          Aucun changement de statut n'a été enregistré
+          pour cette commande.
+
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- HISTORIQUE -->
+    <!-- ===================================== -->
+
+    <div
+      *ngIf="history.length > 0"
+      class="card border-0 shadow-sm rounded-4">
+
+      <div class="card-body p-4 p-md-5">
+
+        <h4 class="fw-bold mb-4">
+
+          Évolution de la commande
+
+        </h4>
+
+
+        <!-- ================================= -->
+        <!-- TIMELINE -->
+        <!-- ================================= -->
+
+        <div class="position-relative">
+
+
+          <!-- Ligne verticale -->
+
+          <div
+            class="position-absolute bg-secondary opacity-25"
+            style="
+              width: 2px;
+              top: 15px;
+              bottom: 15px;
+              left: 16px;
+            ">
+          </div>
+
+
+          <!-- ================================= -->
+          <!-- ÉLÉMENTS -->
+          <!-- ================================= -->
+
+          <div
+            *ngFor="let item of history; let last = last"
+            class="position-relative d-flex align-items-start mb-4">
+
+
+            <!-- Cercle -->
+
+            <div
+              class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold position-relative"
+              [ngClass]="{
+
+                'bg-warning text-dark':
+                  item.status === 'PENDING',
+
+                'bg-secondary':
+                  item.status === 'ASSIGNED',
+
+                'bg-primary':
+                  item.status === 'IN_DELIVERY',
+
+                'bg-success':
+                  item.status === 'DELIVERED' ||
+                  item.status === 'CONFIRMED'
+
+              }"
+              style="
+                width: 34px;
+                height: 34px;
+                min-width: 34px;
+                z-index: 2;
+              ">
+
+              <i
+                class="bi bi-check">
+              </i>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- CONTENU -->
+            <!-- ================================= -->
+
+            <div class="ms-4 flex-grow-1">
+
+              <div class="card border rounded-3 shadow-sm">
+
+                <div class="card-body py-3 px-4">
+
+                  <div
+                    class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+
+
+                    <!-- STATUT -->
+
+                    <div>
+
+                      <span
+                        class="badge px-3 py-2"
+                        [ngClass]="{
+
+                          'bg-warning text-dark':
+                            item.status === 'PENDING',
+
+                          'bg-secondary':
+                            item.status === 'ASSIGNED',
+
+                          'bg-primary':
+                            item.status === 'IN_DELIVERY',
+
+                          'bg-success':
+                            item.status === 'DELIVERED' ||
+                            item.status === 'CONFIRMED'
+
+                        }">
+
+                        {{ item.status }}
+
+                      </span>
+
+                    </div>
+
+
+                    <!-- DATE -->
+
+                    <small class="text-muted">
+
+                      <i class="bi bi-calendar3 me-1"></i>
+
+                      {{ item.changedAt | date:'dd/MM/yyyy HH:mm' }}
+
+                    </small>
+
+                  </div>
+
+
+                  <!-- DESCRIPTION -->
+
+                  <p class="text-muted small mb-0 mt-2">
+
+                    Le statut de la commande a été modifié.
+
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+

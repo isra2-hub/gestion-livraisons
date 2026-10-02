@@ -1,0 +1,260 @@
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+
+  <div class="container">
+
+    <a
+      class="navbar-brand fw-bold"
+      routerLink="/admin/dashboard">
+      🛵 Wassel Admin
+    </a>
+
+
+    <div class="navbar-nav ms-auto">
+
+      <a
+        class="nav-link"
+        routerLink="/admin/dashboard">
+        Dashboard
+      </a>
+
+      <a
+        class="nav-link"
+        routerLink="/admin/orders">
+        Commandes
+      </a>
+
+      <a
+        class="nav-link active"
+        routerLink="/admin/livreurs">
+        Livreurs
+      </a>
+
+      <a
+        class="nav-link"
+        routerLink="/admin/clients">
+        Utilisateurs
+      </a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+<!-- ========================================= -->
+<!-- CONTENU -->
+<!-- ========================================= -->
+
+<div class="container mt-5">
+
+
+  <!-- ========================================= -->
+  <!-- EN-TÊTE -->
+  <!-- ========================================= -->
+
+  <div
+    class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+      <h1 class="fw-bold">
+        Tous les livreurs
+      </h1>
+
+      <p class="text-muted mb-0">
+        Gestion de tous les livreurs
+      </p>
+
+    </div>
+
+
+    <a
+      routerLink="/admin/dashboard"
+      class="btn btn-outline-secondary">
+
+      Retour au dashboard
+
+    </a>
+
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- NOMBRE DE LIVREURS -->
+  <!-- ========================================= -->
+
+  <div class="alert alert-light border mb-4">
+
+    <strong>
+      {{ livreurs.length }}
+    </strong>
+
+    livreur(s)
+
+  </div>
+
+
+  <!-- ========================================= -->
+  <!-- TABLEAU -->
+  <!-- ========================================= -->
+
+  <div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+
+          <!-- ================================= -->
+          <!-- HEADER TABLE -->
+          <!-- ================================= -->
+
+          <thead>
+
+            <tr>
+
+              <th>
+                ID
+              </th>
+
+              <th>
+                Nom du livreur
+              </th>
+
+              <th>
+                Email du livreur
+              </th>
+
+              <th>
+                Nombre de commandes livrées
+              </th>
+
+              <th>
+                Actions
+              </th>
+
+            </tr>
+
+          </thead>
+
+
+          <!-- ================================= -->
+          <!-- BODY TABLE -->
+          <!-- ================================= -->
+
+          <tbody>
+
+
+            <!-- ================================= -->
+            <!-- LIVREURS -->
+            <!-- ================================= -->
+
+            <tr
+              *ngFor="let livreur of livreurs">
+
+
+              <!-- ID -->
+
+              <td>
+
+                {{ livreur.id }}
+
+              </td>
+
+
+              <!-- NOM -->
+
+              <td>
+
+                <span class="fw-semibold">
+
+                  {{ livreur.name }}
+
+                </span>
+
+              </td>
+
+
+              <!-- EMAIL -->
+
+              <td>
+
+                {{ livreur.email }}
+
+              </td>
+
+
+              <!-- COMMANDES LIVRÉES -->
+
+              <td>
+
+                <span class="badge bg-light text-dark">
+
+                  {{ livreur.commandesA }}
+
+                </span>
+
+              </td>
+
+
+              <!-- ACTIONS -->
+
+<td>
+
+  <a
+    [routerLink]="['/admin/livreurs', livreur.id]"
+    class="btn btn-outline-secondary btn-sm rounded-3 me-2">
+
+    👤 Détails
+
+  </a>
+
+  <button
+    type="button"
+    class="btn btn-primary btn-sm rounded-3"
+    (click)="voirPaiements(livreur.id)">
+
+    💳 Paiements
+
+  </button>
+
+</td>
+
+            </tr>
+
+
+            <!-- ================================= -->
+            <!-- AUCUN LIVREUR -->
+            <!-- ================================= -->
+
+            <tr
+              *ngIf="livreurs.length === 0">
+
+              <td
+                colspan="5"
+                class="text-center text-muted py-4">
+
+                <i class="bi bi-person-x fs-3 d-block mb-2"></i>
+
+                Aucun livreur trouvé
+
+              </td>
+
+            </tr>
+
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

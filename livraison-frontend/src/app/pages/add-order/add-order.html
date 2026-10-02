@@ -1,0 +1,112 @@
+<div class="form-wrapper min-vh-100 py-5 d-flex align-items-center justify-content-center">
+
+  <!-- Décorations 3D d'arrière-plan (Bulles Pastel Flottantes) -->
+  <div class="decor-shape shape-1"></div>
+  <div class="decor-shape shape-2"></div>
+  <div class="decor-shape shape-3"></div>
+
+  <div class="container position-relative z-2" style="max-width: 550px;">
+
+    <!-- En-tête -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h2 class="fw-bold title-orange m-0">Ajouter une commande</h2>
+        <p class="text-secondary small mb-0">Demandez une livraison en quelques clics</p>
+      </div>
+      <a routerLink="/orders" class="btn btn-outline-orange rounded-pill px-3 py-2 fw-semibold">
+        ← Retour
+      </a>
+    </div>
+
+    <!-- Formulaire Carte 3D Claire -->
+    <div class="card card-3d-light border-0 p-4 p-md-5">
+      <form (ngSubmit)="addOrder()">
+
+        <!-- Produit -->
+        <div class="mb-3">
+          <label class="form-label fw-bold text-dark small">PRODUIT</label>
+          <div class="input-icon-wrapper">
+            <span class="input-icon">🍕</span>
+            <input
+              type="text"
+              class="form-control custom-input"
+              placeholder="Ex : Pizza"
+              [(ngModel)]="product"
+              name="product"
+            >
+          </div>
+        </div>
+
+        <!-- Quantité -->
+        <div class="mb-3">
+          <label class="form-label fw-bold text-dark small">QUANTITÉ</label>
+          <div class="input-icon-wrapper">
+            <span class="input-icon">🔢</span>
+            <input
+              type="number"
+              class="form-control custom-input"
+              min="1"
+              placeholder="Ex : 2"
+              [(ngModel)]="quantity"
+              name="quantity"
+            >
+          </div>
+        </div>
+
+        <!-- Lieu de récupération -->
+        <div class="mb-3">
+          <label class="form-label fw-bold text-dark small">LIEU DE RÉCUPÉRATION</label>
+          <div class="input-icon-wrapper">
+            <span class="input-icon">🗺️</span>
+            <input
+              type="text"
+              class="form-control custom-input"
+              placeholder="Ex : Restaurant X, Centre Ville"
+              [(ngModel)]="pickupLocation"
+              name="pickupLocation"
+            >
+          </div>
+        </div>
+
+        <!-- Adresse de livraison -->
+        <div class="mb-4">
+          <label class="form-label fw-bold text-dark small">ADRESSE DE LIVRAISON</label>
+          <div class="input-icon-wrapper">
+            <span class="input-icon">📍</span>
+            <input
+              type="text"
+              class="form-control custom-input"
+              placeholder="Ex : El Menzah 5, Tunis"
+              [(ngModel)]="deliveryAddress"
+              name="deliveryAddress"
+            >
+          </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn btn-wassel-3d btn-lg fw-bold py-3 fs-6">
+            Ajouter la commande
+          </button>
+
+          <button type="button" (click)="resetForm()" class="btn btn-reset-custom btn-lg fw-semibold py-2 fs-6">
+            Réinitialiser
+          </button>
+        </div>
+
+        <!-- Messages d'alerte -->
+        <div class="alert alert-success mt-3 rounded-3 border-0 shadow-sm d-flex align-items-center gap-2 p-3 small" *ngIf="message">
+          <span>✅</span>
+          <span>{{ message }}</span>
+        </div>
+
+        <div class="alert alert-danger mt-3 rounded-3 border-0 shadow-sm d-flex align-items-center gap-2 p-3 small" *ngIf="errorMessage">
+          <span>⚠️</span>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

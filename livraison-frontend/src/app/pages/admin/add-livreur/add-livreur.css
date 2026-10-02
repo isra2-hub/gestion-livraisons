@@ -1,0 +1,18 @@
+body {
+  background-color: #FFF4EC;
+}
+
+.text-wassel {
+  color: #FF6B00 !important;
+}
+
+.btn-wassel {
+  background-color: #FF6B00;
+  color: white;
+  border: none;
+}
+
+.btn-wassel:hover {
+  background-color: #e05e00;
+  color: white;
+}

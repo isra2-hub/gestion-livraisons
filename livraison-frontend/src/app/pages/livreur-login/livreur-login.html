@@ -1,0 +1,84 @@
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-6 col-lg-5">
+
+      <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-4 p-md-5">
+
+          <!-- Titre -->
+          <div class="text-center mb-4">
+
+            <div class="fs-1">🚚</div>
+
+            <h2 class="fw-bold mt-2">
+              Connexion Livreur
+            </h2>
+
+            <p class="text-secondary">
+              Connectez-vous à votre espace livreur
+            </p>
+
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+
+            <label class="form-label">
+              Email
+            </label>
+
+            <input
+              type="email"
+              class="form-control"
+              [(ngModel)]="email"
+              placeholder="livreur@gmail.com"
+            >
+
+          </div>
+
+          <!-- Password -->
+          <div class="mb-4">
+
+            <label class="form-label">
+              Mot de passe
+            </label>
+
+            <input
+              type="password"
+              class="form-control"
+              [(ngModel)]="password"
+              placeholder="••••••••"
+            >
+
+          </div>
+<div class="text-end mb-3">
+  <a
+    routerLink="/forgot-password-livreur"
+    class="text-decoration-none text-wassel fw-semibold">
+
+    Mot de passe oublié ?
+
+  </a>
+</div>
+          <!-- Bouton -->
+          <button
+            type="button"
+            class="btn text-white w-100 py-2"
+            style="background-color: #FF6B00;"
+            (click)="loginLivreur()"
+          >
+            Se connecter
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
